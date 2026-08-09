@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Pranay Kakkar",
-  description: "Personal portfolio website of Pranay Kakkar, a Computer Science student from Connecticut. Explore my projects, skills, and get in touch.",
+  description: "Personal portfolio of Pranay Kakkar, a Computer Engineering student at Georgia Tech working across AI/ML, distributed systems, agent security, quantum computing, and software engineering.",
 };
 
 export const viewport: Viewport = {

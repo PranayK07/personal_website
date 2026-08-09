@@ -35,7 +35,7 @@ const HACKATHONS: Hackathon[] = [
     placement: '2nd Place Overall',
     medal: 'silver',
     built:
-      'FinMate — an AI-powered personal finance assistant that helps new hires understand and manage their benefits (401k, retirement) through intelligent insights, planning tools, and an in-app teaching layer, backed by a cloud RAG architecture on AWS.',
+      'FinMate — an AI-powered financial assistant built with Claude Sonnet on AWS Bedrock and a RAG agent workflow for personalized employee-benefits guidance, backed by Lambda, API Gateway, EC2, S3, and MySQL on RDS.',
     learned:
       'My first hackathon ever. Learned to rapidly scope and ship a production-ready app under pressure, balance AI capability with real user needs, design scalable cloud infrastructure, and build a full RAG pipeline with an emphasis on AI safety and guardrails.',
     city: 'Greensboro',
@@ -52,7 +52,7 @@ const HACKATHONS: Hackathon[] = [
     placement: '3rd Place',
     medal: 'bronze',
     built:
-      'A quantum finance framework estimating Value at Risk (VaR) and Conditional VaR (CVaR) via Iterative Quantum Amplitude Estimation. Benchmarked classical Monte Carlo against quantum approaches (O(1/ε²) → O(1/ε)) across Gaussian, skewed, and fat-tailed distributions, culminating in a formal research paper and open-source Classiq implementation.',
+      'A 95% Value at Risk framework comparing classical Monte Carlo sampling with a quantum estimator. An interpolation-based quantile-inversion pipeline reduced evaluation steps by 30–40% and extended the analysis to fat-tailed and skewed distributions with CVaR and EVaR.',
     learned:
       'Deepened my grasp of amplitude estimation and quantum risk analysis, and the challenge of encoding probabilistic models onto quantum systems. Sharpened research and technical-writing skills by running literature reviews, designing experiments, and co-authoring a publication-quality paper.',
     city: 'Cambridge',
@@ -69,7 +69,7 @@ const HACKATHONS: Hackathon[] = [
     placement: '1st Place — Best Moonshot Hack',
     medal: 'gold',
     built:
-      'EchoLocate — an AI-powered digital forensics strategy game where players investigate cyberattacks using specialized AI agents for log analysis, network tracing, artifact recovery, and timeline reconstruction. Built an interactive cyber city, evidence-graph system, and multi-agent investigation workflow.',
+      'EchoLocate — an AI-powered digital-forensics game set in a lunar cyber city. The simulation modeled 12 infrastructure nodes across four segmented subnets and sustained 60 FPS after throughput and event-latency optimizations.',
     learned:
       'Learned to design engaging gameplay around complex technical concepts, orchestrate multiple AI agents in a real-time app, and balance system complexity with UX, while building game systems on a modern web stack and visualizing cybersecurity workflows.',
     city: 'College Park',
@@ -82,11 +82,11 @@ const HACKATHONS: Hackathon[] = [
     id: 'yquantum',
     name: 'YQuantum 2026',
     year: '2026',
-    track: 'Raytheon × QuantumCT × qBraid Challenge',
+    track: 'QuantumCT × RTX × qBraid Challenge',
     placement: '2nd Place',
     medal: 'silver',
     built:
-      "Schrödinger's Husky — a hybrid quantum-classical framework for Capacitated Vehicle Routing Problems. Combined clustering, QUBO formulations, QAOA, QITE, DQI, and classical optimization to benchmark routing across approaches, tested on simulators and real quantum hardware via IBM and qBraid.",
+      'Quantum Courier — a hybrid quantum-classical pipeline that decomposed capacitated vehicle-routing problems into QUBO and Ising subproblems and benchmarked Gurobi, genetic algorithms, QAOA, DQI, and QITE on simulators and live IBM and Rigetti hardware.',
     learned:
       'Built a stronger understanding of quantum optimization and the limits of current hardware. Learned that problem formulation, decomposition, and encoding often matter as much as the algorithm, and gained experience benchmarking where hybrid systems give a real advantage.',
     city: 'New Haven',
@@ -97,15 +97,15 @@ const HACKATHONS: Hackathon[] = [
   },
   {
     id: 'yhack',
-    name: 'YHack 2025',
-    year: '2025',
-    track: 'Societal Impact',
-    placement: 'Finalist — K2 Think V2 Track',
+    name: 'YHack 2026',
+    year: '2026',
+    track: 'K2 Think Track',
+    placement: 'Finalist & Honorable Mention',
     medal: null,
     built:
-      'Veritas — an AI-powered platform for combating misinformation and helping users evaluate the credibility of online information. Combined NLP, source analysis, and user-facing tools to promote informed decision-making and media literacy.',
+      'Veritas — a medical-bill auditing application that orchestrated document, legal, email, and voice agents. Built with Next.js, TypeScript, Auth0, and Supabase, it handled inconsistent bill and explanation-of-benefits formats while integrating real-time communication and retrieval APIs.',
     learned:
-      'Learned how hard it is to balance accuracy, explainability, and usability in systems that influence user trust, and gained experience designing AI for social-impact use cases and turning complex analysis into actionable insight.',
+      'Learned to make multi-agent workflows reliable under strict API and time constraints, especially when real-time voice calls, retrieval systems, and inconsistent healthcare documents all have different failure modes.',
     city: 'New Haven',
     state: 'CT',
     projectId: 'project-veritas',
@@ -115,7 +115,7 @@ const HACKATHONS: Hackathon[] = [
 ];
 
 // Chronological route through the locations — reinforces the "circuit" idea.
-const ROUTE_ORDER = ['codelinc', 'yhack', 'iquhack', 'bitcamp', 'yquantum'];
+const ROUTE_ORDER = ['codelinc', 'iquhack', 'yhack', 'bitcamp', 'yquantum'];
 const ROUTE_POINTS = ROUTE_ORDER.map((id) => {
   const h = HACKATHONS.find((x) => x.id === id)!;
   return `${h.x},${h.y}`;

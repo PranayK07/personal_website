@@ -7,7 +7,7 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 interface Experience {
   title: string;
   company: string;
-  location: string;
+  location?: string;
   date: string;
   description: string;
   technologies: string[];
@@ -15,49 +15,39 @@ interface Experience {
 
 const experiences: Experience[] = [
   {
-    title: 'Founding Engineer',
-    company: 'DeepSalud LLC',
-    location: 'Remote',
-    date: 'Nov 2025 – Present',
+    title: 'AI Engineering Intern',
+    company: 'Voya Financial',
+    date: 'Jun 2026 – Aug 2026',
     description:
-      'Working on a patient engagement platform for healthcare.',
-    technologies: ['Supabase', 'REST APIs', 'Multi-Agent Systems', 'FHIR', 'RAG', 'LangChain', 'AI Safety'],
-  },
-  {
-    title: 'Researcher',
-    company: 'LLM Agent-Tool Interaction & Security Research Group',
-    location: 'Storrs, CT',
-    date: 'Jan 2026 – Present',
-    description:
-      'Conducted security research on agentic AI systems, synthesizing 10+ foundational papers into a unified threat model covering prompt injection, memory poisoning, credential leakage, and unauthorized autonomous actions. Performed red-team analysis of OpenClaw agents, reproducing real-world incidents such as the Shellraiser token launch and malicious agent tooling, and translating observed failures into concrete security tests and mitigations.',
-    technologies: ['Python', 'LLM Agents', 'Red Teaming', 'Threat Modeling', 'AI Safety'],
-  },
-  {
-    title: 'Analyst',
-    company: 'Hillside Venture',
-    location: 'Storrs, CT',
-    date: 'Oct 2025 – Present',
-    description:
-      'Conducted quantitative startup analysis for a student-run venture capital fund, sourcing and evaluating 40+ early-stage fintech, AI, and SaaS companies using data-driven market research and competitive analysis. Built 3-statement financial models, unit economics, and DCF valuations for 10+ startups, applying KPI benchmarking, growth decomposition, and sensitivity analysis to support high-conviction investment decisions.',
-    technologies: ['Python', 'Venture Capital', 'Financial Modeling', 'Market Research', 'Competitive Analysis'],
+      'Architected a multi-agent fraudulent-claims workflow with UiPath and Azure OpenAI that supported approximately 450 claims per day and reduced analyst review time by 20–30%. Built a Python and LangChain evaluation suite spanning 739 runs across 348 documents to reach UAT in three weeks, and developed deterministic PDF-forensics checks that improved fraud-signal detection by 40%.',
+    technologies: ['Python', 'LangChain', 'UiPath', 'Azure OpenAI', 'Multi-Agent Systems', 'MCP'],
   },
   {
     title: 'AI/ML Researcher',
     company: 'University of Connecticut Undergraduate Research',
     location: 'Storrs, CT',
-    date: 'May 2024 – Aug 2024',
+    date: 'Jan 2026 – Aug 2026',
     description:
-      'Conducted research on data-driven biometric cryptography solutions, co-developing Face Recognition Privacy models with 92% accuracy using ResNet, DenseNet, and SVMs. Engineered CUDA-accelerated feature extraction algorithms reducing runtime by 40% while processing 400K+ structured and unstructured samples. Documented ML architectures achieving 90–94% accuracy, enhancing data communication and automation.',
-    technologies: ['PyTorch', 'scikit-learn', 'CUDA', 'Python', 'Machine Learning', 'OpenCV', 'ETL', 'Git'],
+      'Co-designed DynaMAS, a Python framework for multi-agent LLM routing that used conditional computation and early exits to reduce output-token use by 46.1% and end-to-end latency by 47.8% across code, math, and RAG benchmarks. Developed a Scout–Judge validation cascade, led ablation and reliability studies, and co-authored a NeurIPS 2026 submission on the work.',
+    technologies: ['Python', 'PyTorch', 'LangChain', 'LLM Routing', 'vLLM', 'SGLang', 'ML Evaluation'],
   },
   {
-    title: 'Physics Lab Assistant',
-    company: 'The McCarron Group, University of Connecticut',
-    location: 'Storrs, CT',
-    date: 'May 2023 – Sep 2023',
+    title: 'Founding Developer',
+    company: 'DeepSalud',
+    location: 'Remote',
+    date: 'Oct 2025 – Jun 2026',
     description:
-      'Automated Python-based data collection and visualization workflows for high-precision laser calibration experiments. Applied statistical regression models to improve measurement accuracy and instrument control. Supported demonstrations and reports for 50+ researchers, improving productivity and data organization within the research team.',
-    technologies: ['Python', 'Matplotlib', 'Pandas', 'NumPy', 'Data Analysis', 'SciPy', 'SQL'],
+      'Built and deployed an agentic patient-outreach platform that secured $50K in early-stage funding and was adopted by two clinics. Engineered the production backend with Python, FastAPI, RAG, PostgreSQL, REST APIs, FHIR-aware validation, audit logging, Docker, and AWS, while establishing CI/CD, automated testing, monitoring, and release practices for a regulated healthcare environment.',
+    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'RAG', 'FHIR', 'Docker', 'AWS'],
+  },
+  {
+    title: 'Analyst',
+    company: 'Hillside Ventures',
+    location: 'Storrs, CT',
+    date: 'Jan 2026 – May 2026',
+    description:
+      'Sourced and screened more than 40 early-stage fintech, AI, and SaaS startups and produced diligence for over 10 companies. Built three-statement models, unit-economics analyses, market sizing, DCF valuations, and KPI benchmarks to support investment memos and partner reviews.',
+    technologies: ['Financial Modeling', 'Market Research', 'DCF', 'Unit Economics', 'Data Analysis'],
   },
   {
     title: 'Programming Lead',
@@ -65,8 +55,26 @@ const experiences: Experience[] = [
     location: 'South Windsor, CT',
     date: '2023 – 2025',
     description:
-      'Engineered a modular robotics software library with intuitive user interfaces and scalable architecture. Collaborated with the robotics team to translate functional requirements into efficient control algorithms. Authored documentation ensuring maintainability and extensibility for future teams.',
-    technologies: ['Java', 'Git', 'Python', 'JavaScript', 'Robotics', 'Motion Control', 'Team Leadership'],
+      'Led development of a modular robotics software library with reusable interfaces and control algorithms. Worked with the broader team to turn robot requirements into maintainable Java systems and wrote documentation so future teams could extend the platform.',
+    technologies: ['Java', 'WPILib', 'Gradle', 'Git', 'Robotics', 'Motion Control', 'Team Leadership'],
+  },
+  {
+    title: 'AI/ML Researcher',
+    company: 'University of Connecticut Biometric ML Research',
+    location: 'Storrs, CT',
+    date: 'May 2024 – Aug 2024',
+    description:
+      'Co-developed face-recognition privacy models for biometric cryptography with ResNet, DenseNet, and support vector machines, achieving 92% accuracy. Built CUDA-accelerated feature extraction in Python and PyTorch that reduced runtime by 40% across more than 400K structured and unstructured samples, then documented model tradeoffs for research collaborators.',
+    technologies: ['Python', 'PyTorch', 'scikit-learn', 'CUDA', 'OpenCV', 'Computer Vision'],
+  },
+  {
+    title: 'Physics Lab Assistant',
+    company: 'The McCarron Group, University of Connecticut',
+    location: 'Storrs, CT',
+    date: 'May 2023 – Sep 2023',
+    description:
+      'Automated Python-based data collection and visualization for high-precision laser-calibration experiments. Applied statistical regression and numerical programming to calibrate instruments, translated results into reproducible analyses, and prepared technical reports and demonstrations for more than 50 researchers.',
+    technologies: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'Statistical Analysis'],
   },
 ];
 
@@ -80,7 +88,9 @@ function ExperienceBlock({ experience }: { experience: Experience }) {
           </h3>
           <p className="mt-2 font-body text-sm font-medium text-[var(--on-surface)]">
             {experience.company}
-            <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+            {experience.location && (
+              <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+            )}
           </p>
         </div>
         <div className="flex shrink-0 flex-col items-start gap-1 sm:items-end sm:pt-0.5">
@@ -126,7 +136,9 @@ function ExperienceRailCard({ experience }: { experience: Experience }) {
       </div>
       <p className="mt-2 font-body text-[0.8125rem] font-medium leading-[1.45] text-[var(--on-surface)]">
         {experience.company}
-        <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+        {experience.location && (
+          <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+        )}
       </p>
       <p className="mt-5 font-body text-[0.875rem] leading-[1.6] text-[color-mix(in_srgb,var(--on-surface)_82%,var(--secondary))]">
         {experience.description}

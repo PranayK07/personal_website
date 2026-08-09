@@ -22,7 +22,7 @@ function SiLinkedin(props: SVGProps<SVGSVGElement>) {
 const CONTACTS = [
   {
     label: 'Email',
-    href: 'mailto:pranay.kakkar@outlook.com',
+    href: 'mailto:pkakkar6@gatech.edu',
     icon: Mail,
     external: false,
   },
@@ -106,7 +106,7 @@ export default function Hero() {
 
             {/* Single, plain role line */}
             <p className="mt-3 font-mono-label text-[0.7rem] uppercase tracking-[0.28em] text-[var(--secondary)]">
-              Computer Science · UConn
+              Computer Engineering · Georgia Tech
             </p>
 
             {/* Hairline divider, classic business-card style */}

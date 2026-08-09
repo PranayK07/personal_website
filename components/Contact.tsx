@@ -23,10 +23,10 @@ export default function Contact() {
                 Email
               </h3>
               <a
-                href="mailto:pranay.kakkar@outlook.com"
+                href="mailto:pkakkar6@gatech.edu"
                 className="mt-4 inline-block font-display text-lg font-medium text-[var(--on-surface)] underline decoration-[var(--ghost-border)] underline-offset-[6px] transition-[text-decoration-color] duration-150 [transition-timing-function:var(--ease-snap)] hover:decoration-[var(--primary)]"
               >
-                pranay.kakkar@outlook.com
+                pkakkar6@gatech.edu
               </a>
             </div>
             <div className="ds-card p-8">

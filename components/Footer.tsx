@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { useSiteReveal } from '@/components/SiteRevealContext';
 
 const STATS = [
-  { label: 'Projects', value: '6' },
-  { label: 'Stack items', value: '14' },
+  { label: 'Projects', value: '10' },
+  { label: 'Stack items', value: '30' },
   { label: 'Status', value: 'Open' },
 ] as const;
 
