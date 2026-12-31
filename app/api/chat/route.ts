@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
+import {
+  GroqMessage,
+  MAX_COMPLETION_TOKENS,
+  validateChatRequestBody,
+} from '@/lib/chatValidation';
 
 // Simple in-memory per-client cooldown tracking, only used after Groq rate-limit errors
 const COOLDOWN_MS = 10_000; // 10 seconds
@@ -40,23 +45,28 @@ async function loadContextFromFiles(): Promise<string> {
   }
 }
 
-interface Message {
-  role: 'user' | 'assistant';
-  content: string;
-}
-
 export async function POST(req: Request) {
+  let body: unknown;
   try {
-    const body = await req.json();
-    const { messages } = body;
+    body = await req.json();
+  } catch {
+    return NextResponse.json(
+      { error: 'Invalid JSON in request body' },
+      { status: 400 }
+    );
+  }
 
-    if (!messages || !Array.isArray(messages)) {
-      return NextResponse.json(
-        { error: 'Missing messages array in request body' },
-        { status: 400 }
-      );
-    }
+  const validation = validateChatRequestBody(body);
+  if (!validation.ok) {
+    return NextResponse.json(
+      { error: validation.error },
+      { status: 400 }
+    );
+  }
 
+  const validatedMessages = validation.messages;
+
+  try {
     // Identify the client once, used for optional rate-limit cooldown messaging
     const forwardedFor = req.headers.get('x-forwarded-for');
     const realIp = req.headers.get('x-real-ip');
@@ -68,9 +78,9 @@ export async function POST(req: Request) {
     // Load context dynamically from files
     const systemPrompt = await loadContextFromFiles();
 
-    const groqMessages = [
+    const groqMessages: GroqMessage[] = [
       { role: 'system', content: systemPrompt },
-      ...messages,
+      ...validatedMessages.map(({ role, content }) => ({ role, content })),
     ];
 
     // Model priority chain:
@@ -93,7 +103,7 @@ export async function POST(req: Request) {
       const isLastModel = i === modelChain.length - 1;
 
       // Allow shorter context for the prompt-guard model to avoid length errors
-      let messagesForModel: Message[] = groqMessages;
+      let messagesForModel: GroqMessage[] = groqMessages;
       if (model === 'meta-llama/llama-prompt-guard-2-86m') {
         const MAX_MESSAGES_FOR_GUARD = 8; // keep context small for this model
         if (groqMessages.length > MAX_MESSAGES_FOR_GUARD) {
@@ -112,6 +122,7 @@ export async function POST(req: Request) {
         body: JSON.stringify({
           model,
           messages: messagesForModel,
+          max_tokens: MAX_COMPLETION_TOKENS,
           stream: true,
         }),
       });
