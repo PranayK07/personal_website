@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, ReactNode } from 'react';
-import { MessageCircle, X, Send } from 'lucide-react';
+import { ArrowLeft, MessageCircle, X, Send } from 'lucide-react';
 
 /**
  * Validates that a URL uses a safe protocol.
@@ -289,16 +289,34 @@ export default function Chat({
             fullPage ? '' : ''
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--ghost-border)] px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center border border-[var(--ghost-border)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--ghost-border)] px-4 py-4 md:px-6">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-3.5">
+              {fullPage && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="flex h-8 shrink-0 items-center gap-1.5 border border-[var(--ghost-border)] bg-[var(--surface-container-low)] px-2.5 font-mono-label text-[0.65rem] uppercase tracking-[0.12em] text-[var(--secondary)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[color-mix(in_srgb,var(--outline)_50%,transparent)] hover:bg-[var(--surface-container-high)] hover:text-[var(--on-surface)]"
+                    aria-label="Go back home"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="leading-none">Back</span>
+                  </button>
+                  <div
+                    aria-hidden="true"
+                    className="h-5 w-px shrink-0 bg-[var(--ghost-border)]"
+                  />
+                </>
+              )}
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[var(--ghost-border)] bg-[var(--surface-container-low)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
                 PK
               </div>
-              <h3 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
+              <h3 className="truncate text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
             </div>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="flex h-8 w-8 items-center justify-center border border-transparent text-[var(--secondary)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[var(--ghost-border)] hover:text-[var(--on-surface)]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center border border-transparent text-[var(--secondary)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[var(--ghost-border)] hover:text-[var(--on-surface)]"
               aria-label="Close chat"
             >
               <X className="h-4 w-4" strokeWidth={1.25} />
