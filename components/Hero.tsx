@@ -1,9 +1,10 @@
 'use client';
 
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useState, type SVGProps } from 'react';
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { SiGithub, SiX } from 'react-icons/si';
-import type { SVGProps } from 'react';
+import { useSiteReveal } from '@/components/SiteRevealContext';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -60,34 +61,55 @@ function useHeroScrollProgress() {
 }
 
 export default function Hero() {
+  const { heroProgress, prefersReducedMotion } = useSiteReveal();
   const progress = useHeroScrollProgress();
+  const [cardFadedOut, setCardFadedOut] = useState(false);
 
   // Gentle hand-off: the card recedes as the rest of the site reveals.
   const cardOpacity = useTransform(progress, [0, 0.6], [1, 0]);
   const cardY = useTransform(progress, [0, 0.6], [0, -28]);
   const cardScale = useTransform(progress, [0, 0.6], [1, 0.98]);
 
+  useMotionValueEvent(cardOpacity, 'change', (latest) => {
+    setCardFadedOut(latest <= 0.05);
+  });
+
+  // Mark the hero card inert once faded below visibility so invisible links
+  // are skipped during keyboard/screen-reader navigation until visible again.
+  const isCardInert = !prefersReducedMotion && (cardFadedOut || heroProgress >= 0.6);
+
   return (
     <section
       id="home"
       aria-label="Introduction"
       className="relative"
-      // Section occupies 165dvh so the user has room to scroll through it —
-      // this scrollable height is what lets SiteRevealContext reach its
-      // heroProgress thresholds (0.65 / 0.7). Do not shrink it.
-      style={{ minHeight: '165dvh' }}
+      // Section occupies 165dvh so pointer users have room to scroll through it
+      // and reach SiteRevealContext's heroProgress threshold; collapses to auto
+      // when prefers-reduced-motion: reduce is active.
+      style={{ minHeight: prefersReducedMotion ? 'auto' : '165dvh' }}
     >
       <p className="sr-only">Scroll to reveal the rest of the site.</p>
 
       {/* Sticky inner — keeps the card centred in the viewport while the user
           scrolls through the 165dvh section. */}
       <div
-        className="sticky top-0 flex min-h-dvh items-center justify-center overflow-hidden px-4 sm:px-6"
-        style={{ height: '100dvh' }}
+        className={
+          prefersReducedMotion
+            ? 'flex items-center justify-center overflow-hidden px-4 pb-12 pt-[calc(var(--site-header-h)+3rem)] sm:px-6'
+            : 'sticky top-0 flex min-h-dvh items-center justify-center overflow-hidden px-4 sm:px-6'
+        }
+        style={prefersReducedMotion ? undefined : { height: '100dvh' }}
       >
         <motion.div
-          style={{ opacity: cardOpacity, y: cardY, scale: cardScale }}
-          className="flex w-full max-w-[30rem] flex-col items-center"
+          inert={isCardInert}
+          style={
+            prefersReducedMotion
+              ? undefined
+              : { opacity: cardOpacity, y: cardY, scale: cardScale }
+          }
+          className={`flex w-full max-w-[30rem] flex-col items-center ${
+            isCardInert ? 'pointer-events-none' : ''
+          }`}
         >
           <motion.article
             initial={{ opacity: 0, y: 18 }}

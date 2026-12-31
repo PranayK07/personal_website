@@ -115,7 +115,8 @@ html[data-site-revealed="true"] section[id] {
   }
 }
 
-.scroll-fade-in.visible {
+.scroll-fade-in.visible,
+.scroll-fade-in:focus-within {
   opacity: 1;
   transform: translateY(0);
 }
@@ -149,14 +150,6 @@ html[data-site-revealed="true"] section[id] {
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-/* Reduced motion: disable hero scroll animations entirely */
-@media (prefers-reduced-motion: reduce) {
-  [data-framer-motion] {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
   }
 }
 

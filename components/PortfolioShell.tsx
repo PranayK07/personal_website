@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback, type ReactNode } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import SiteHeader from '@/components/SiteHeader';
 import { useSiteReveal } from '@/components/SiteRevealContext';
 import type { LastUpdated } from '@/lib/getLastUpdated';
@@ -16,10 +16,8 @@ export default function PortfolioShell({
   children: ReactNode;
   lastUpdated: LastUpdated;
 }) {
-  const { heroProgress, pastHero } = useSiteReveal();
+  const { isRevealed, prefersReducedMotion } = useSiteReveal();
   const [activeId, setActiveId] = useState<string>('home');
-  // Nav bar shows once heroProgress > 0.7 (content has fully animated in)
-  const showNav = heroProgress > 0.7;
 
   const updateScroll = useCallback(() => {
     const mid = window.innerHeight * 0.35;
@@ -47,21 +45,22 @@ export default function PortfolioShell({
 
   return (
     <>
-      {/* ── Sticky nav — slides in once hero is animated open ─────────── */}
-      <AnimatePresence>
-        {showNav && (
-          <motion.div
-            key="nav-shell"
-            initial={{ y: '-100%', opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: '-100%', opacity: 0 }}
-            transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
-            className="pointer-events-auto"
-          >
-            <SiteHeader activeId={activeId} lastUpdated={lastUpdated} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* ── Sticky nav — always mounted for AT/keyboard, slides in on reveal ─ */}
+      <motion.div
+        data-reveal-target="true"
+        initial={false}
+        animate={isRevealed ? { y: 0, opacity: 1 } : { y: '-100%', opacity: 0 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { duration: 0.5, ease: EASE_OUT_EXPO }
+        }
+        className={`fixed top-0 left-0 right-0 z-50 ${
+          isRevealed ? 'pointer-events-auto' : 'pointer-events-none'
+        }`}
+      >
+        <SiteHeader activeId={activeId} lastUpdated={lastUpdated} />
+      </motion.div>
 
       {/* ── Main content ──────────────────────────────────────────────── */}
       {children}
