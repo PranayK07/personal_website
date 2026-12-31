@@ -13,7 +13,7 @@ Pranay is from South Windsor, Connecticut and studies at Georgia Tech in Atlanta
 ## Contact
 
 - Email: pkakkar6@gatech.edu
-- Portfolio: https://pranayk.dev
+- Portfolio: https://www.pranayk.dev
 - GitHub: https://github.com/PranayK07
 - LinkedIn: https://linkedin.com/in/pranay-kakkar
 - X: https://twitter.com/pranay_kakkar
