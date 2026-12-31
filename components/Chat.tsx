@@ -2,6 +2,11 @@
 
 import { useState, useRef, useEffect, ReactNode } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
+import {
+  MAX_CHAT_MESSAGES,
+  MAX_MESSAGE_LENGTH,
+  MAX_TOTAL_CHARS,
+} from '@/lib/chatValidation';
 
 /**
  * Validates that a URL uses a safe protocol.
@@ -185,13 +190,27 @@ export default function Chat({
     }, 300);
 
     try {
+      const historyMessages = messages
+        .filter((m) => m.text.trim().length > 0)
+        .map((m) => ({
+          role: (m.sender === 'user' ? 'user' : 'assistant') as 'user' | 'assistant',
+          content: m.text.trim().slice(0, MAX_MESSAGE_LENGTH),
+        }))
+        .slice(-(MAX_CHAT_MESSAGES - 1));
+
       const apiMessages = [
-        ...messages.map((m) => ({
-          role: m.sender === 'user' ? 'user' : 'assistant',
-          content: m.text,
-        })),
+        ...historyMessages,
         { role: 'user' as const, content: userContent },
       ];
+
+      // Drop oldest history messages if needed to stay within the server character budget
+      let totalChars = apiMessages.reduce((sum, m) => sum + m.content.length, 0);
+      while (apiMessages.length > 1 && totalChars > MAX_TOTAL_CHARS) {
+        const removed = apiMessages.shift();
+        if (removed) {
+          totalChars -= removed.content.length;
+        }
+      }
 
       const res = await fetch('/api/chat/', {
         method: 'POST',
