@@ -7,7 +7,8 @@
     "dev:turbo": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "postbuild": "next-sitemap"
+    "postbuild": "next-sitemap",
+    "verify:bundle": "node scripts/verify-home-bundle.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.5.0",
