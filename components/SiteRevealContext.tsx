@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { getScrollBehavior } from '@/lib/scrollBehavior';
 
 type SiteRevealContextValue = {
   /** 0 = hero fullscreen, 1 = fully scrolled past hero */
@@ -31,7 +32,7 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
 
   const reveal = useCallback(() => {
     if (typeof window === 'undefined') return;
-    window.scrollTo({ top: 80, behavior: 'smooth' });
+    window.scrollTo({ top: 80, behavior: getScrollBehavior() });
   }, []);
 
   useEffect(() => {

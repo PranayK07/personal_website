@@ -107,14 +107,6 @@ html[data-site-revealed="true"] section[id] {
     transform var(--duration-fast) var(--ease-snap);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scroll-fade-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
 .scroll-fade-in.visible {
   opacity: 1;
   transform: translateY(0);
@@ -135,12 +127,6 @@ html[data-site-revealed="true"] section[id] {
   animation: messageSlideIn 0.2s var(--ease-snap);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-messageSlideIn {
-    animation: none;
-  }
-}
-
 @keyframes siteChromeIn {
   from {
     opacity: 0;
@@ -152,11 +138,20 @@ html[data-site-revealed="true"] section[id] {
   }
 }
 
-/* Reduced motion: disable hero scroll animations entirely */
+/* Reduced motion: disable scroll reveals, message slide-in, and project highlight animations */
 @media (prefers-reduced-motion: reduce) {
-  [data-framer-motion] {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .scroll-fade-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-messageSlideIn {
+    animation: none;
+  }
+
+  .project-highlight {
+    animation: none !important;
   }
 }
 
@@ -616,9 +611,6 @@ body {
   .map-marker.is-active::after {
     animation: none;
     opacity: 0;
-  }
-  .project-highlight {
-    animation: none;
   }
   .hack-detail {
     animation: none;
