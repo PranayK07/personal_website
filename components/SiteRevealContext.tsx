@@ -31,19 +31,24 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
 
   const reveal = useCallback(() => {
     if (typeof window === 'undefined') return;
-    window.scrollTo({ top: 80, behavior: 'smooth' });
+    const target = document.getElementById('chat');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (target) {
+      target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    } else {
+      window.scrollTo({ top: window.innerHeight, behavior: reducedMotion ? 'auto' : 'smooth' });
+    }
   }, []);
 
   useEffect(() => {
-    const HERO_TRANSITION_HEIGHT = typeof window !== 'undefined' ? window.innerHeight * 0.65 : 600;
-
     const update = () => {
       frameRef.current = 0;
       const scrollY = window.scrollY;
       const heroEl = document.getElementById('home');
+      const transitionHeight = Math.max(1, window.innerHeight * 0.65);
 
-      // Progress through the hero section (0 = at top, 1 = name should be in full layout position)
-      const progress = clamp01(scrollY / HERO_TRANSITION_HEIGHT);
+      // Progress through the hero section (0 = at top, 1 = scrolled past hero threshold)
+      const progress = clamp01(scrollY / transitionHeight);
       setHeroProgress(progress);
 
       // Past hero = hero bottom has left the viewport

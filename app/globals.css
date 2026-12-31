@@ -92,11 +92,11 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 0;
+  scroll-margin-top: calc(var(--site-header-h) + 0.75rem);
 }
 
-html[data-site-revealed="true"] section[id] {
-  scroll-margin-top: calc(var(--site-header-h) + 0.75rem);
+section#home {
+  scroll-margin-top: 0;
 }
 
 /* Scroll reveals — snappy */
