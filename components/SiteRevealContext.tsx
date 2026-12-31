@@ -15,6 +15,8 @@ type SiteRevealContextValue = {
   heroProgress: number;
   /** true once the user has scrolled past the hero section */
   pastHero: boolean;
+  /** true when prefers-reduced-motion: reduce is active */
+  prefersReducedMotion: boolean;
   reveal: () => void;
 };
 
@@ -27,11 +29,20 @@ function clamp01(v: number) {
 export function SiteRevealProvider({ children }: { children: ReactNode }) {
   const [heroProgress, setHeroProgress] = useState(0);
   const [pastHero, setPastHero] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const frameRef = useRef(0);
 
   const reveal = useCallback(() => {
     if (typeof window === 'undefined') return;
     window.scrollTo({ top: 80, behavior: 'smooth' });
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const syncMotion = () => setPrefersReducedMotion(mq.matches);
+    syncMotion();
+    mq.addEventListener('change', syncMotion);
+    return () => mq.removeEventListener('change', syncMotion);
   }, []);
 
   useEffect(() => {
@@ -64,7 +75,7 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
       frameRef.current = window.requestAnimationFrame(update);
     };
 
-    request();
+    update();
     window.addEventListener('scroll', request, { passive: true });
     window.addEventListener('resize', request, { passive: true });
 
@@ -76,7 +87,7 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <SiteRevealContext.Provider value={{ heroProgress, pastHero, reveal }}>
+    <SiteRevealContext.Provider value={{ heroProgress, pastHero, prefersReducedMotion, reveal }}>
       {children}
     </SiteRevealContext.Provider>
   );

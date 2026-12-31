@@ -10,8 +10,8 @@ const STATS = [
 ] as const;
 
 export default function Footer() {
-  const { heroProgress } = useSiteReveal();
-  const revealed = heroProgress > 0.6;
+  const { heroProgress, prefersReducedMotion } = useSiteReveal();
+  const revealed = prefersReducedMotion || heroProgress > 0.6;
   const [time, setTime] = useState<string>('');
 
   useEffect(() => {
@@ -33,10 +33,12 @@ export default function Footer() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!revealed) return null;
-
   return (
-    <footer className="border-t border-[var(--ghost-border)]">
+    <footer
+      className={`site-footer-reveal border-t border-[var(--ghost-border)] ${
+        revealed ? 'site-footer-reveal--visible' : 'site-footer-reveal--hidden'
+      }`}
+    >
       <div className="mx-auto max-w-[var(--content-max)] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4 md:gap-8">
           {STATS.map((s) => (
