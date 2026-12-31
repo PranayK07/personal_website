@@ -1,15 +1,35 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
-import Chat from '@/components/Chat';
+import Chat, { PENDING_CHAT_PROMPT_KEY } from '@/components/Chat';
 import { ArrowLeft } from 'lucide-react';
 import MonolithBackdrop from '@/components/MonolithBackdrop';
 
 function ChatPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const initialMessage = searchParams.get('message');
+  const urlMessage = searchParams.get('message');
+  const [autoSubmitMessage, setAutoSubmitMessage] = useState<string | null>(null);
+  const hasReadStorageRef = useRef(false);
+
+  useEffect(() => {
+    if (hasReadStorageRef.current) return;
+    hasReadStorageRef.current = true;
+
+    try {
+      const pending = window.sessionStorage.getItem(PENDING_CHAT_PROMPT_KEY);
+      if (pending !== null) {
+        window.sessionStorage.removeItem(PENDING_CHAT_PROMPT_KEY);
+        const trimmed = pending.trim();
+        if (trimmed) {
+          setAutoSubmitMessage(trimmed);
+        }
+      }
+    } catch {
+      // Ignore storage access errors (e.g., strict private mode)
+    }
+  }, []);
 
   const handleClose = () => {
     router.push('/');
@@ -28,7 +48,13 @@ function ChatPageContent() {
         Back
       </button>
 
-      <Chat isOpen={true} setIsOpen={handleClose} initialMessage={initialMessage} fullPage={true} />
+      <Chat
+        isOpen={true}
+        setIsOpen={handleClose}
+        initialMessage={autoSubmitMessage ? null : urlMessage}
+        autoSubmitMessage={autoSubmitMessage}
+        fullPage={true}
+      />
     </>
   );
 }

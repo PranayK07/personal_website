@@ -2,20 +2,30 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { Send } from 'lucide-react';
+import { PENDING_CHAT_PROMPT_KEY } from './Chat';
 
 export default function AIChat() {
   const [promptValue, setPromptValue] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (promptValue.trim()) {
-      window.location.href = `/chat?message=${encodeURIComponent(promptValue.trim())}`;
+  const navigateToChatWithPrompt = (rawPrompt: string) => {
+    const trimmed = rawPrompt.trim();
+    if (!trimmed) return;
+    try {
+      window.sessionStorage.setItem(PENDING_CHAT_PROMPT_KEY, trimmed);
+      window.location.href = '/chat';
+    } catch {
+      window.location.href = `/chat?message=${encodeURIComponent(trimmed)}`;
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    navigateToChatWithPrompt(promptValue);
+  };
+
   const handleExampleClick = (question: string) => {
-    window.location.href = `/chat?message=${encodeURIComponent(question)}`;
+    navigateToChatWithPrompt(question);
   };
 
   const exampleQuestions = [
