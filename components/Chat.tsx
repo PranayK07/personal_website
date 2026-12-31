@@ -1,7 +1,9 @@
 'use client';
 
-import { useState, useRef, useEffect, ReactNode } from 'react';
+import { useState, useRef, useEffect, useMemo, memo, ReactNode } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
+
+const MARKDOWN_LINK_REGEX = /\[([^\]]+)\]\(([^)]+)\)/g;
 
 /**
  * Validates that a URL uses a safe protocol.
@@ -10,7 +12,7 @@ import { MessageCircle, X, Send } from 'lucide-react';
  * @param url - The URL string to validate
  * @returns true if the URL is safe to use in a link
  */
-function isValidUrl(url: string): boolean {
+export function isValidUrl(url: string): boolean {
   try {
     const parsed = new URL(url, window.location.href);
     return ['http:', 'https:', 'mailto:'].includes(parsed.protocol);
@@ -26,14 +28,14 @@ function isValidUrl(url: string): boolean {
  * @param text - The text content that may contain markdown links
  * @returns React nodes with properly rendered links
  */
-function renderMarkdownLinks(text: string): ReactNode {
-  const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
+export function renderMarkdownLinks(text: string): ReactNode {
+  MARKDOWN_LINK_REGEX.lastIndex = 0;
   const parts: ReactNode[] = [];
   let lastIndex = 0;
   let match;
   let keyIndex = 0;
 
-  while ((match = linkRegex.exec(text)) !== null) {
+  while ((match = MARKDOWN_LINK_REGEX.exec(text)) !== null) {
     if (match.index > lastIndex) {
       parts.push(
         <span key={`text-${keyIndex++}`}>{text.substring(lastIndex, match.index)}</span>
@@ -73,13 +75,45 @@ function renderMarkdownLinks(text: string): ReactNode {
   return parts.length > 0 ? <>{parts}</> : <>{text}</>;
 }
 
-interface Message {
+export interface Message {
   id: string;
   text: string;
   sender: 'user' | 'llm';
   timestamp: Date;
   isAnimating?: boolean;
 }
+
+export const ChatMessageItem = memo(function ChatMessageItem({
+  message,
+}: {
+  message: Message;
+}) {
+  const renderedContent = useMemo(
+    () => renderMarkdownLinks(message.text),
+    [message.text]
+  );
+
+  return (
+    <div
+      className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'} ${
+        message.isAnimating ? 'animate-messageSlideIn' : ''
+      }`}
+    >
+      <div
+        className={`max-w-[85%] md:max-w-[70%] ${
+          message.sender === 'user'
+            ? 'border border-[var(--ghost-border)] bg-[var(--surface-container-low)] text-[var(--on-surface)]'
+            : 'border border-[var(--ghost-border)] bg-[var(--surface-container-high)] text-[color-mix(in_srgb,var(--on-surface)_92%,var(--secondary))]'
+        }`}
+        style={{ padding: '12px 16px' }}
+      >
+        <p className="whitespace-pre-wrap break-words font-body text-sm leading-relaxed">
+          {renderedContent}
+        </p>
+      </div>
+    </div>
+  );
+});
 
 async function parseErrorResponse(res: Response): Promise<string> {
   const ct = res.headers.get('content-type') ?? '';
@@ -115,13 +149,29 @@ export default function Chat({
   const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatBoxRef = useRef<HTMLDivElement>(null);
-
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const activeRafIdsRef = useRef<Set<number>>(new Set());
+  const isUnmountedRef = useRef(false);
+  const prevLastMessageIdRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    scrollToBottom();
+    isUnmountedRef.current = false;
+    const activeRafIds = activeRafIdsRef.current;
+    return () => {
+      isUnmountedRef.current = true;
+      activeRafIds.forEach((id) => cancelAnimationFrame(id));
+      activeRafIds.clear();
+    };
+  }, []);
+
+  useEffect(() => {
+    const lastMessageId = messages[messages.length - 1]?.id;
+    const isDiscreteAddition =
+      lastMessageId !== undefined && lastMessageId !== prevLastMessageIdRef.current;
+    prevLastMessageIdRef.current = lastMessageId;
+
+    messagesEndRef.current?.scrollIntoView({
+      behavior: isDiscreteAddition ? 'smooth' : 'auto',
+    });
   }, [messages]);
 
   useEffect(() => {
@@ -211,6 +261,39 @@ export default function Chat({
 
       const decoder = new TextDecoder();
       let llmReply = '';
+      let pendingFlush = false;
+      let rafId: number | null = null;
+
+      const cancelPendingFrame = () => {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          activeRafIdsRef.current.delete(rafId);
+          rafId = null;
+        }
+        pendingFlush = false;
+      };
+
+      const flushReply = () => {
+        if (rafId !== null) {
+          activeRafIdsRef.current.delete(rafId);
+          rafId = null;
+        }
+        if (!pendingFlush || isUnmountedRef.current) return;
+        pendingFlush = false;
+        const snapshot = llmReply;
+        setMessages((prev) =>
+          prev.map((msg) => (msg.id === llmMessageId ? { ...msg, text: snapshot } : msg))
+        );
+      };
+
+      const scheduleFlush = () => {
+        if (isUnmountedRef.current) return;
+        pendingFlush = true;
+        if (rafId === null) {
+          rafId = requestAnimationFrame(flushReply);
+          activeRafIdsRef.current.add(rafId);
+        }
+      };
 
       const llmMessage: Message = {
         id: llmMessageId,
@@ -224,15 +307,30 @@ export default function Chat({
       try {
         while (true) {
           const { done, value } = await reader.read();
-          if (done) break;
+          if (done) {
+            const trailing = decoder.decode();
+            if (trailing) {
+              llmReply += trailing;
+              pendingFlush = true;
+            }
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              activeRafIdsRef.current.delete(rafId);
+              rafId = null;
+            }
+            if (pendingFlush) {
+              flushReply();
+            }
+            break;
+          }
           const chunk = decoder.decode(value, { stream: true });
-          llmReply += chunk;
-
-          setMessages((prev) =>
-            prev.map((msg) => (msg.id === llmMessageId ? { ...msg, text: llmReply } : msg))
-          );
+          if (chunk) {
+            llmReply += chunk;
+            scheduleFlush();
+          }
         }
       } catch (streamErr) {
+        cancelPendingFrame();
         if (streamErr instanceof DOMException && streamErr.name === 'AbortError') {
           return;
         }
@@ -313,27 +411,7 @@ export default function Chat({
                 </p>
               </div>
             ) : (
-              messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'} ${
-                    message.isAnimating ? 'animate-messageSlideIn' : ''
-                  }`}
-                >
-                  <div
-                    className={`max-w-[85%] md:max-w-[70%] ${
-                      message.sender === 'user'
-                        ? 'border border-[var(--ghost-border)] bg-[var(--surface-container-low)] text-[var(--on-surface)]'
-                        : 'border border-[var(--ghost-border)] bg-[var(--surface-container-high)] text-[color-mix(in_srgb,var(--on-surface)_92%,var(--secondary))]'
-                    }`}
-                    style={{ padding: '12px 16px' }}
-                  >
-                    <p className="whitespace-pre-wrap break-words font-body text-sm leading-relaxed">
-                      {renderMarkdownLinks(message.text)}
-                    </p>
-                  </div>
-                </div>
-              ))
+              messages.map((message) => <ChatMessageItem key={message.id} message={message} />)
             )}
             <div ref={messagesEndRef} />
           </div>
