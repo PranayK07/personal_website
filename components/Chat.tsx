@@ -95,10 +95,13 @@ async function parseErrorResponse(res: Response): Promise<string> {
   }
 }
 
+export const PENDING_CHAT_PROMPT_KEY = 'pendingChatPrompt';
+
 interface ChatProps {
   isOpen?: boolean;
   setIsOpen?: (isOpen: boolean) => void;
   initialMessage?: string | null;
+  autoSubmitMessage?: string | null;
   fullPage?: boolean;
 }
 
@@ -106,6 +109,7 @@ export default function Chat({
   isOpen: externalIsOpen,
   setIsOpen: externalSetIsOpen,
   initialMessage,
+  autoSubmitMessage,
   fullPage = false,
 }: ChatProps = {}) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
@@ -115,6 +119,7 @@ export default function Chat({
   const [inputValue, setInputValue] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const chatBoxRef = useRef<HTMLDivElement>(null);
+  const autoSubmittedRef = useRef<string | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -128,11 +133,19 @@ export default function Chat({
     const msg = initialMessage?.trim();
     if (!msg || !isOpen) return;
     setInputValue(msg);
+  }, [initialMessage, isOpen]);
+
+  useEffect(() => {
+    const msg = autoSubmitMessage?.trim();
+    if (!msg || !isOpen || autoSubmittedRef.current === msg) return;
+    setInputValue(msg);
     const t = window.setTimeout(() => {
+      if (autoSubmittedRef.current === msg) return;
+      autoSubmittedRef.current = msg;
       chatBoxRef.current?.querySelector('form')?.requestSubmit();
     }, 400);
     return () => window.clearTimeout(t);
-  }, [initialMessage, isOpen]);
+  }, [autoSubmitMessage, isOpen]);
 
   useEffect(() => {
     if (isOpen && !fullPage) {
