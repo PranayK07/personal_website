@@ -32,6 +32,9 @@
   --duration-ui: 180ms;
 
   --spacing-section: clamp(5rem, 12vw, 8.5rem);
+
+  --focus-ring-color: var(--primary);
+  --focus-ring-offset: 2px;
 }
 
 .font-display {
@@ -52,6 +55,46 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-h) + 1rem);
+}
+
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.ds-skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.ds-skip-link:focus,
+.ds-skip-link:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.65rem 1rem;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -432,7 +475,6 @@ body {
 }
 
 .ds-contact-link:focus-visible {
-  outline: none;
   border-color: var(--primary);
   color: var(--on-surface);
 }
@@ -568,7 +610,6 @@ body {
   transform: translateX(2px);
 }
 .hack-card:focus-visible {
-  outline: none;
   border-color: var(--primary);
 }
 .hack-card-arrow {
@@ -664,6 +705,10 @@ body {
   scrollbar-width: thin;
   scrollbar-color: var(--outline-variant) var(--surface-container-lowest);
 }
+.ds-hscroll:focus-visible {
+  outline: 2px solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
 .ds-hscroll::-webkit-scrollbar {
   height: 6px;
 }
@@ -709,7 +754,6 @@ body {
   color: var(--on-surface);
 }
 .ds-scroll-btn:focus-visible {
-  outline: none;
   border-color: var(--primary);
   color: var(--on-surface);
 }

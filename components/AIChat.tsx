@@ -60,7 +60,7 @@ export default function AIChat() {
             }}
             placeholder="Ask me anything about my experience…"
             rows={3}
-            className="w-full resize-none border-0 border-b border-transparent bg-transparent pb-1 font-body text-[0.9375rem] leading-relaxed text-[var(--on-surface)] placeholder:text-[var(--secondary)] transition-[border-color] duration-150 [transition-timing-function:var(--ease-snap)] focus:border-[var(--primary)] focus:outline-none"
+            className="w-full resize-none border-0 border-b border-transparent bg-transparent pb-1 font-body text-[0.9375rem] leading-relaxed text-[var(--on-surface)] placeholder:text-[var(--secondary)] transition-[border-color] duration-150 [transition-timing-function:var(--ease-snap)] focus:border-[var(--primary)]"
           />
           <div className="mt-4 flex justify-end border-t border-[var(--ghost-border)] pt-4">
             <button

@@ -100,6 +100,7 @@ interface ChatProps {
   setIsOpen?: (isOpen: boolean) => void;
   initialMessage?: string | null;
   fullPage?: boolean;
+  headerLeading?: ReactNode;
 }
 
 export default function Chat({
@@ -107,6 +108,7 @@ export default function Chat({
   setIsOpen: externalSetIsOpen,
   initialMessage,
   fullPage = false,
+  headerLeading,
 }: ChatProps = {}) {
   const [internalIsOpen, setInternalIsOpen] = useState(false);
   const isOpen = externalIsOpen !== undefined ? externalIsOpen : internalIsOpen;
@@ -289,23 +291,28 @@ export default function Chat({
             fullPage ? '' : ''
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--ghost-border)] px-5 py-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center border border-[var(--ghost-border)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--ghost-border)] px-4 py-4 sm:px-5">
+            <div className="flex min-w-0 items-center gap-3">
+              {headerLeading}
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[var(--ghost-border)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
                 PK
               </div>
-              <h3 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
+              <h3 className="truncate text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="flex h-8 w-8 items-center justify-center border border-transparent text-[var(--secondary)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[var(--ghost-border)] hover:text-[var(--on-surface)]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center border border-transparent text-[var(--secondary)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[var(--ghost-border)] hover:text-[var(--on-surface)]"
               aria-label="Close chat"
             >
               <X className="h-4 w-4" strokeWidth={1.25} />
             </button>
           </div>
 
-          <div className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-6 md:px-6">
+          <div
+            tabIndex={0}
+            aria-label="Chat messages"
+            className="flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-6 focus-visible:outline-offset-[-2px] md:px-6"
+          >
             {messages.length === 0 ? (
               <div className="flex h-full items-center justify-center px-4">
                 <p className="max-w-xs text-center font-body text-sm leading-relaxed text-[var(--secondary)]">
@@ -354,7 +361,7 @@ export default function Chat({
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="Ask me about my experiences…"
-                className="min-h-[44px] flex-1 border-0 border-b border-transparent bg-[var(--surface-container-lowest)] px-4 font-body text-sm text-[var(--on-surface)] placeholder:text-[var(--secondary)] transition-[border-color,background-color] duration-150 [transition-timing-function:var(--ease-snap)] focus:border-[var(--primary)] focus:bg-[var(--surface-container-high)] focus:outline-none"
+                className="min-h-[44px] flex-1 border-0 border-b border-transparent bg-[var(--surface-container-lowest)] px-4 font-body text-sm text-[var(--on-surface)] placeholder:text-[var(--secondary)] transition-[border-color,background-color] duration-150 [transition-timing-function:var(--ease-snap)] focus:border-[var(--primary)] focus:bg-[var(--surface-container-high)]"
               />
               <button
                 type="submit"
