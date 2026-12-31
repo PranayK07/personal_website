@@ -44,6 +44,9 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="antialiased font-body" suppressHydrationWarning={true}>
+        <noscript>
+          <style>{`.scroll-fade-in, .site-reveal-content, .site-header-reveal--hidden, .site-footer-reveal--hidden { opacity: 1 !important; transform: none !important; pointer-events: auto !important; transition: none !important; }`}</style>
+        </noscript>
         {children}
         <Analytics />
       </body>
