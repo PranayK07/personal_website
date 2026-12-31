@@ -1,9 +1,9 @@
 'use client';
 
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { Mail } from 'lucide-react';
+import { useRef, type MouseEvent, type SVGProps } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ChevronDown, Mail } from 'lucide-react';
 import { SiGithub, SiX } from 'react-icons/si';
-import type { SVGProps } from 'react';
 
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
@@ -46,100 +46,125 @@ const CONTACTS = [
   },
 ] as const;
 
-// Normalise window scroll to 0–1 over 65dvh — mirrors SiteRevealContext's signal,
-// purely for a graceful hand-off fade of the card (the reveal itself is driven by
-// SiteRevealContext reading window.scrollY directly).
-function useHeroScrollProgress() {
-  const { scrollY } = useScroll();
-  const raw = useTransform(scrollY, (y) => {
-    if (typeof window === 'undefined') return 0;
-    const limit = window.innerHeight * 0.65;
-    return Math.min(1, Math.max(0, y / limit));
-  });
-  return useSpring(raw, { stiffness: 80, damping: 22, mass: 0.6 });
-}
-
 export default function Hero() {
-  const progress = useHeroScrollProgress();
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
-  // Gentle hand-off: the card recedes as the rest of the site reveals.
-  const cardOpacity = useTransform(progress, [0, 0.6], [1, 0]);
-  const cardY = useTransform(progress, [0, 0.6], [0, -28]);
-  const cardScale = useTransform(progress, [0, 0.6], [1, 0.98]);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Continuous hand-off: keep the hero card clearly visible as #chat enters
+  // directly below the 100dvh viewport, fading gently only as the hero leaves.
+  const cardOpacity = useTransform(scrollYProgress, [0, 0.4, 1], [1, 1, 0]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const cardScale = useTransform(scrollYProgress, [0, 1], [1, 0.98]);
+  const cueOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0]);
+
+  const handleScrollCueClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById('chat');
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    if (window.location.hash !== '#chat') {
+      window.history.pushState(null, '', '#chat');
+    }
+  };
 
   return (
     <section
       id="home"
+      ref={sectionRef}
       aria-label="Introduction"
-      className="relative"
-      // Section occupies 165dvh so the user has room to scroll through it —
-      // this scrollable height is what lets SiteRevealContext reach its
-      // heroProgress thresholds (0.65 / 0.7). Do not shrink it.
-      style={{ minHeight: '165dvh' }}
+      className="relative flex min-h-dvh flex-col items-center justify-between gap-6 px-4 pt-12 pb-6 sm:px-6 sm:pt-16 sm:pb-8"
     >
-      <p className="sr-only">Scroll to reveal the rest of the site.</p>
+      {/* Top spacer balancing the bottom scroll cue so the card stays centered */}
+      <div aria-hidden="true" className="h-11 shrink-0" />
 
-      {/* Sticky inner — keeps the card centred in the viewport while the user
-          scrolls through the 165dvh section. */}
-      <div
-        className="sticky top-0 flex min-h-dvh items-center justify-center overflow-hidden px-4 sm:px-6"
-        style={{ height: '100dvh' }}
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { opacity: cardOpacity, y: cardY, scale: cardScale }
+        }
+        className="flex w-full max-w-[30rem] flex-col items-center"
       >
-        <motion.div
-          style={{ opacity: cardOpacity, y: cardY, scale: cardScale }}
-          className="flex w-full max-w-[30rem] flex-col items-center"
+        <motion.article
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            prefersReducedMotion
+              ? { duration: 0 }
+              : { duration: 0.65, ease: EASE_OUT_EXPO }
+          }
+          className="ds-card w-full px-9 py-12 text-center sm:px-12 sm:py-14"
+          aria-label="Pranay Kakkar — contact card"
         >
-          <motion.article
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-            className="ds-card w-full px-9 py-12 text-center sm:px-12 sm:py-14"
-            aria-label="Pranay Kakkar — contact card"
+          {/* Name — the focal point */}
+          <h1
+            className="font-display leading-[1.05] tracking-[-0.025em] text-[var(--on-surface)]"
+            style={{ fontSize: 'clamp(2.25rem, 8vw, 3.25rem)', fontWeight: 400 }}
           >
-            {/* Name — the focal point */}
-            <h1
-              className="font-display leading-[1.05] tracking-[-0.025em] text-[var(--on-surface)]"
-              style={{ fontSize: 'clamp(2.25rem, 8vw, 3.25rem)', fontWeight: 400 }}
-            >
-              Pranay Kakkar
-            </h1>
+            Pranay Kakkar
+          </h1>
 
-            {/* Single, plain role line */}
-            <p className="mt-3 font-mono-label text-[0.7rem] uppercase tracking-[0.28em] text-[var(--secondary)]">
-              Computer Engineering · Georgia Tech
-            </p>
+          {/* Single, plain role line */}
+          <p className="mt-3 font-mono-label text-[0.7rem] uppercase tracking-[0.28em] text-[var(--secondary)]">
+            Computer Engineering · Georgia Tech
+          </p>
 
-            {/* Hairline divider, classic business-card style */}
-            <div className="mx-auto mt-7 h-px w-12 bg-[var(--outline)]" />
+          {/* Hairline divider, classic business-card style */}
+          <div className="mx-auto mt-7 h-px w-12 bg-[var(--outline)]" />
 
-            {/* Tagline */}
-            <p
-              className="mx-auto mt-7 max-w-[24rem] font-display leading-[1.4] tracking-[-0.01em] text-[var(--secondary)]"
-              style={{ fontSize: 'clamp(0.95rem, 2.4vw, 1.0625rem)' }}
-            >
-              ML, security research, and systems with intent.
-            </p>
+          {/* Tagline */}
+          <p
+            className="mx-auto mt-7 max-w-[24rem] font-display leading-[1.4] tracking-[-0.01em] text-[var(--secondary)]"
+            style={{ fontSize: 'clamp(0.95rem, 2.4vw, 1.0625rem)' }}
+          >
+            ML, security research, and systems with intent.
+          </p>
 
-            {/* Contact details */}
-            <div className="mt-9 grid grid-cols-2 gap-2.5">
-              {CONTACTS.map(({ label, href, icon: Icon, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  {...(external
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                    : {})}
-                  className="ds-contact-link"
-                >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
-                  <span>{label}</span>
-                </a>
-              ))}
-            </div>
-          </motion.article>
-        </motion.div>
-      </div>
+          {/* Contact details */}
+          <div className="mt-9 grid grid-cols-2 gap-2.5">
+            {CONTACTS.map(({ label, href, icon: Icon, external }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                {...(external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className="ds-contact-link"
+              >
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
+                <span>{label}</span>
+              </a>
+            ))}
+          </div>
+        </motion.article>
+      </motion.div>
+
+      {/* Visible, keyboard-focusable scroll cue */}
+      <motion.div
+        style={prefersReducedMotion ? undefined : { opacity: cueOpacity }}
+        className="shrink-0"
+      >
+        <a
+          href="#chat"
+          onClick={handleScrollCueClick}
+          className="group inline-flex min-h-11 flex-col items-center justify-center gap-1.5 px-4 py-2 text-[var(--secondary)] transition-colors duration-150 hover:text-[var(--on-surface)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)] focus-visible:text-[var(--on-surface)]"
+        >
+          <span className="font-mono-label text-[0.65rem] uppercase tracking-[0.28em]">
+            Scroll to explore
+          </span>
+          <ChevronDown
+            className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none"
+            strokeWidth={1.5}
+            aria-hidden
+          />
+        </a>
+      </motion.div>
     </section>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useSiteReveal } from '@/components/SiteRevealContext';
 
 const STATS = [
   { label: 'Projects', value: '10' },
@@ -10,8 +9,6 @@ const STATS = [
 ] as const;
 
 export default function Footer() {
-  const { heroProgress } = useSiteReveal();
-  const revealed = heroProgress > 0.6;
   const [time, setTime] = useState<string>('');
 
   useEffect(() => {
@@ -32,8 +29,6 @@ export default function Footer() {
 
     return () => clearInterval(interval);
   }, []);
-
-  if (!revealed) return null;
 
   return (
     <footer className="border-t border-[var(--ghost-border)]">
