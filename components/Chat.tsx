@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, ReactNode } from 'react';
 import { MessageCircle, X, Send } from 'lucide-react';
+import { getScrollBehavior } from '@/lib/scrollBehavior';
 
 /**
  * Validates that a URL uses a safe protocol.
@@ -117,7 +118,7 @@ export default function Chat({
   const chatBoxRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    messagesEndRef.current?.scrollIntoView({ behavior: getScrollBehavior() });
   };
 
   useEffect(() => {

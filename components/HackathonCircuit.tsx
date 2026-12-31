@@ -4,6 +4,7 @@ import { useState, useCallback } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MAP_VIEWBOX, US_STATE_PATHS, CITY_XY } from '@/components/usaMapData';
+import { getScrollBehavior } from '@/lib/scrollBehavior';
 
 type Medal = 'gold' | 'silver' | 'bronze' | null;
 
@@ -148,7 +149,7 @@ function medalClass(medal: Medal): string {
 function scrollToProject(projectId: string) {
   const el = document.getElementById(projectId);
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.scrollIntoView({ behavior: getScrollBehavior(), block: 'start' });
   el.classList.remove('project-highlight');
   // Force reflow so the animation can replay on repeat clicks.
   void el.offsetWidth;

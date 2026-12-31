@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { SiGithub, SiX } from 'react-icons/si';
 import type { SVGProps } from 'react';
@@ -60,6 +60,7 @@ function useHeroScrollProgress() {
 }
 
 export default function Hero() {
+  const prefersReducedMotion = useReducedMotion();
   const progress = useHeroScrollProgress();
 
   // Gentle hand-off: the card recedes as the rest of the site reveals.
@@ -86,7 +87,7 @@ export default function Hero() {
         style={{ height: '100dvh' }}
       >
         <motion.div
-          style={{ opacity: cardOpacity, y: cardY, scale: cardScale }}
+          style={prefersReducedMotion ? undefined : { opacity: cardOpacity, y: cardY, scale: cardScale }}
           className="flex w-full max-w-[30rem] flex-col items-center"
         >
           <motion.article
