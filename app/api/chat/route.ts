@@ -47,8 +47,24 @@ interface Message {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const { messages } = body;
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return NextResponse.json(
+        { error: 'Invalid JSON request body.' },
+        { status: 400 }
+      );
+    }
+
+    if (typeof body !== 'object' || body === null || Array.isArray(body)) {
+      return NextResponse.json(
+        { error: 'Invalid request body.' },
+        { status: 400 }
+      );
+    }
+
+    const { messages } = body as { messages?: unknown };
 
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json(
@@ -255,7 +271,6 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: 'Something went wrong processing your message.',
-        details: error instanceof Error ? error.message : String(error)
       },
       { status: 500 }
     );
