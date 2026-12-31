@@ -28,7 +28,7 @@ export default function SiteHeader({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-[var(--ghost-border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl ${className}`}
+      className={`w-full border-b border-[var(--ghost-border)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl ${className}`}
       style={{ height: 'var(--site-header-h)' }}
     >
       <div className="mx-auto flex h-full max-w-[var(--content-max)] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
