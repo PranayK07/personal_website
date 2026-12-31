@@ -47,6 +47,10 @@ export default function PortfolioShell({
 
   return (
     <>
+      <a href="#main-content" className="ds-skip-link">
+        Skip to main content
+      </a>
+
       {/* ── Sticky nav — slides in once hero is animated open ─────────── */}
       <AnimatePresence>
         {showNav && (

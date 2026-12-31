@@ -13,7 +13,7 @@ export default async function Home() {
       {/* Static dot-grid surface */}
       <MonolithBackdrop />
       <PortfolioShell lastUpdated={lastUpdated}>
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <HomePageContent />
         </main>
       </PortfolioShell>

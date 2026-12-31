@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import type { LastUpdated } from '@/lib/getLastUpdated';
@@ -25,6 +25,22 @@ export default function SiteHeader({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
 
   return (
     <header
@@ -80,6 +96,7 @@ export default function SiteHeader({
         </nav>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="flex h-10 w-10 items-center justify-center border border-[var(--ghost-border)] text-[var(--on-surface)] transition-colors duration-150 [transition-timing-function:var(--ease-snap)] hover:border-[color-mix(in_srgb,var(--outline)_60%,transparent)] md:hidden"
           aria-expanded={open}
@@ -101,6 +118,7 @@ export default function SiteHeader({
               <a
                 key={item.id}
                 href={item.href}
+                aria-current={activeId === item.id ? 'page' : undefined}
                 className={`border-b border-[var(--ghost-border)] px-1 py-3 text-[0.75rem] font-medium uppercase tracking-[0.15em] last:border-b-0 ${activeId === item.id ? 'text-[var(--on-surface)]' : 'text-[var(--secondary)]'
                   }`}
                 onClick={() => setOpen(false)}
