@@ -7,6 +7,7 @@ A fully functional, production-ready personal portfolio website has been created
 ## 📊 What Was Built
 
 ### Core Features Implemented:
+
 1. ✅ **Hero Section** - Full-screen landing with name, title, location, and bio
 2. ✅ **Animated Tech Stack** - Auto-scrolling carousel with 12 technologies
 3. ✅ **Projects Section** - Expandable project cards with descriptions and tech tags
@@ -18,6 +19,7 @@ A fully functional, production-ready personal portfolio website has been created
 9. ✅ **Cyan Accents** - Strategic use of #14B8A6 for interactive elements
 
 ### Technical Stack:
+
 - **Framework**: Next.js 15.5.6 with App Router
 - **Language**: TypeScript for type safety
 - **Styling**: Tailwind CSS 4 (latest version)
@@ -50,6 +52,7 @@ personal_website/
 ## 🎨 Design Specifications
 
 ### Color Palette:
+
 - **Background**: `#0F172A` (Very dark blue-grey)
 - **Foreground**: `#E5E7EB` (Light grey text)
 - **Heading**: `#F9FAFB` (Almost white)
@@ -60,11 +63,13 @@ personal_website/
 - **Footer Text**: `#6B7280` (Muted grey)
 
 ### Typography:
+
 - System font stack: `-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, etc.`
 - Responsive font sizes using Tailwind classes
 - Clear hierarchy with proper heading levels
 
 ### Layout:
+
 - Mobile-first responsive design
 - Max-width containers for readability
 - Generous spacing and padding
@@ -73,29 +78,34 @@ personal_website/
 ## ✨ Key Features Explained
 
 ### 1. Smooth Scrolling
+
 - Global smooth scroll behavior in CSS
 - Navigation buttons use `scrollIntoView({ behavior: 'smooth' })`
 - Native browser support, no external libraries
 
 ### 2. Tech Stack Animation
+
 - **Implementation**: `useEffect` hook with `setInterval`
 - **Loop Speed**: 0.5px every 20ms (customizable in `TechStack.tsx` line 19)
 - **Seamless Loop**: Items duplicated to create infinite scroll effect
 - **No Libraries**: Pure JavaScript/React implementation
 
 ### 3. Live Clock
+
 - **Updates**: Every 1 second using `setInterval`
 - **Timezone**: America/New_York (Eastern Time)
 - **Format**: 12-hour with AM/PM
 - **Hydration Safe**: Renders empty on server, updates on client
 
 ### 4. Navigation
+
 - **Fixed Position**: Stays at top while scrolling
 - **Background Transition**: Becomes opaque after scrolling 50px
 - **Smooth Scroll**: Buttons scroll to respective sections
 - **Resume Link**: Opens PDF in new tab
 
 ### 5. Responsive Breakpoints
+
 - **Mobile**: < 640px
 - **Tablet**: 640px - 1024px
 - **Desktop**: > 1024px
@@ -104,6 +114,7 @@ personal_website/
 ## 📝 Customization Points
 
 ### Essential Customizations (Must Do):
+
 1. **Personal Info** (`components/Hero.tsx`)
    - Name (line 8)
    - Title (line 11)
@@ -128,6 +139,7 @@ personal_website/
    - Replace with your actual resume
 
 ### Optional Customizations:
+
 1. **Colors** (`app/globals.css`)
    - Modify CSS variables (lines 3-11)
    - Change entire theme instantly
@@ -142,20 +154,24 @@ personal_website/
 ## 🚀 Running the Website
 
 ### Development:
+
 ```bash
 cd personal_website
 npm install        # Install dependencies (first time only)
 npm run dev       # Start dev server
 ```
+
 Visit: http://localhost:3000
 
 ### Production Build:
+
 ```bash
 npm run build     # Build optimized production bundle
 npm start         # Start production server
 ```
 
 ### Build Output:
+
 - Static pages: 5/5 generated
 - Total bundle size: ~120KB (first load)
 - Build time: ~3 seconds
@@ -165,12 +181,14 @@ npm start         # Start production server
 ## 🌐 Deployment Options
 
 ### Recommended: Vercel
+
 1. Push to GitHub ✓ (already done)
 2. Import on Vercel
 3. Deploy (zero config needed)
 4. Live in minutes!
 
 ### Alternatives:
+
 - Netlify
 - GitHub Pages (requires static export)
 - AWS Amplify
@@ -212,6 +230,7 @@ See `DEPLOYMENT.md` for detailed instructions for each platform.
 ## ✅ Quality Assurance
 
 ### Testing Completed:
+
 - ✓ Development server runs successfully
 - ✓ Production build completes without errors
 - ✓ All TypeScript types validated
@@ -226,6 +245,7 @@ See `DEPLOYMENT.md` for detailed instructions for each platform.
 - ✓ All sections visible and accessible
 
 ### Build Statistics:
+
 - Bundle size: Optimized
 - Load time: Fast (< 1s on good connection)
 - Lighthouse score: Expected to be high
@@ -260,6 +280,7 @@ See `DEPLOYMENT.md` for detailed instructions for each platform.
 ## 💡 Design Philosophy
 
 This website follows these principles:
+
 - **Minimalism**: Clean, uncluttered design
 - **Focus**: Content over decoration
 - **Performance**: Fast loading, optimized code
@@ -270,6 +291,7 @@ This website follows these principles:
 ## 🎓 Learning Resources
 
 To customize further, learn:
+
 - **Next.js**: https://nextjs.org/docs
 - **React**: https://react.dev
 - **TypeScript**: https://typescriptlang.org/docs
@@ -278,6 +300,7 @@ To customize further, learn:
 ## 🤝 Support
 
 For questions or issues:
+
 1. Check documentation files
 2. Review commit messages
 3. Look at inline code comments
@@ -287,6 +310,7 @@ For questions or issues:
 ## 📈 Future Enhancements (Optional)
 
 Possible additions (not required, but ideas):
+
 - Blog section
 - Project detail pages
 - Photo gallery
@@ -300,6 +324,7 @@ Possible additions (not required, but ideas):
 ## 🏆 Achievement Summary
 
 What was accomplished:
+
 - ✅ Complete Next.js website from scratch
 - ✅ Minimalist dark theme design
 - ✅ All required sections implemented
@@ -314,6 +339,7 @@ What was accomplished:
 ## 📞 Final Notes
 
 This website is:
+
 - **Production Ready**: Can be deployed immediately
 - **Fully Functional**: All features work as designed
 - **Well Documented**: Multiple guides provided

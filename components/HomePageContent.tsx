@@ -29,7 +29,10 @@ export default function HomePageContent() {
             exit={{ opacity: 0, y: 16 }}
             transition={{ duration: 0.55, ease: EASE_OUT_EXPO, delay: 0.05 }}
           >
-            <section id="chat" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
+            <section
+              id="chat"
+              className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8"
+            >
               <div className="mx-auto max-w-[var(--content-max)]">
                 <AIChat />
               </div>

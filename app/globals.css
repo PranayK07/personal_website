@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* Monolith Precision — monochrome drafting-table system, refined */
 :root {
@@ -81,8 +81,16 @@ body {
   background-color: var(--surface);
   background-image:
     /* Depth vignette — darker at edges, lighter centre-bottom */
-    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(255,255,255,0.025) 0%, transparent 70%),
-    radial-gradient(ellipse 100% 50% at 50% 0%, rgba(0,0,0,0.35) 0%, transparent 60%),
+    radial-gradient(
+      ellipse 80% 60% at 50% 100%,
+      rgba(255, 255, 255, 0.025) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 100% 50% at 50% 0%,
+      rgba(0, 0, 0, 0.35) 0%,
+      transparent 60%
+    ),
     /* Dot grid */
     radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
   background-size:
@@ -95,7 +103,7 @@ section[id] {
   scroll-margin-top: 0;
 }
 
-html[data-site-revealed="true"] section[id] {
+html[data-site-revealed='true'] section[id] {
   scroll-margin-top: calc(var(--site-header-h) + 0.75rem);
 }
 
@@ -103,7 +111,8 @@ html[data-site-revealed="true"] section[id] {
 .scroll-fade-in {
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity var(--duration-fast) var(--ease-snap),
+  transition:
+    opacity var(--duration-fast) var(--ease-snap),
     transform var(--duration-fast) var(--ease-snap);
 }
 
@@ -161,7 +170,8 @@ html[data-site-revealed="true"] section[id] {
 }
 
 body {
-  scrollbar-color: color-mix(in srgb, var(--outline) 35%, transparent) var(--surface);
+  scrollbar-color: color-mix(in srgb, var(--outline) 35%, transparent)
+    var(--surface);
   scrollbar-width: thin;
 }
 
@@ -182,7 +192,8 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -226,7 +237,8 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -279,7 +291,8 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -334,7 +347,8 @@ body {
   background: var(--surface-container-low);
   border: 1px solid var(--ghost-border);
   border-radius: 0;
-  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    transform 0.2s cubic-bezier(0.25, 1, 0.5, 1),
     background-color var(--duration-ui) var(--ease-snap),
     border-color var(--duration-ui) var(--ease-snap);
 }
@@ -359,7 +373,8 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -407,7 +422,8 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
-  transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+  transition:
+    color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
     border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -509,7 +525,9 @@ body {
   outline: none;
 }
 .map-marker:focus-visible .medal-dot {
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--primary);
 }
 .map-marker.is-active::after {
   content: '';
@@ -557,7 +575,8 @@ body {
   background: var(--surface-container-low);
   padding: 0.9rem 1rem;
   cursor: pointer;
-  transition: border-color var(--duration-ui) var(--ease-snap),
+  transition:
+    border-color var(--duration-ui) var(--ease-snap),
     background-color var(--duration-ui) var(--ease-snap),
     transform 0.2s var(--ease-snap);
 }
@@ -572,7 +591,8 @@ body {
   border-color: var(--primary);
 }
 .hack-card-arrow {
-  transition: transform var(--duration-ui) var(--ease-snap),
+  transition:
+    transform var(--duration-ui) var(--ease-snap),
     color var(--duration-ui) var(--ease-snap);
 }
 .hack-card:hover .hack-card-arrow,
@@ -642,7 +662,8 @@ body {
   transform: scaleX(0);
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
-.ds-nav-link:hover::before, .ds-nav-link[data-active="true"]::before {
+.ds-nav-link:hover::before,
+.ds-nav-link[data-active='true']::before {
   transform: scaleX(1);
 }
 
@@ -698,7 +719,8 @@ body {
   background: var(--surface-container-low);
   color: var(--secondary);
   cursor: pointer;
-  transition: border-color var(--duration-ui) var(--ease-snap),
+  transition:
+    border-color var(--duration-ui) var(--ease-snap),
     color var(--duration-ui) var(--ease-snap),
     background-color var(--duration-ui) var(--ease-snap),
     opacity var(--duration-ui) var(--ease-snap);
@@ -723,4 +745,3 @@ body {
     scroll-behavior: auto;
   }
 }
-

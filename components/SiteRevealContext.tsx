@@ -35,7 +35,8 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const HERO_TRANSITION_HEIGHT = typeof window !== 'undefined' ? window.innerHeight * 0.65 : 600;
+    const HERO_TRANSITION_HEIGHT =
+      typeof window !== 'undefined' ? window.innerHeight * 0.65 : 600;
 
     const update = () => {
       frameRef.current = 0;
@@ -51,7 +52,10 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
       setPastHero(past);
 
       // Sync CSS var for non-React consumers
-      document.documentElement.style.setProperty('--hero-progress', progress.toFixed(4));
+      document.documentElement.style.setProperty(
+        '--hero-progress',
+        progress.toFixed(4),
+      );
       if (scrollY > 4) {
         document.documentElement.dataset.siteRevealed = 'true';
       } else {
@@ -84,6 +88,7 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
 
 export function useSiteReveal() {
   const ctx = useContext(SiteRevealContext);
-  if (!ctx) throw new Error('useSiteReveal must be used within SiteRevealProvider');
+  if (!ctx)
+    throw new Error('useSiteReveal must be used within SiteRevealProvider');
   return ctx;
 }

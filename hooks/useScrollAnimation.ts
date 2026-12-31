@@ -26,7 +26,7 @@ export const useScrollAnimation = (threshold = 0.1) => {
       {
         threshold,
         rootMargin: '0px 0px -50px 0px',
-      }
+      },
     );
 
     observer.observe(node);

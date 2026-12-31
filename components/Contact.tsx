@@ -6,14 +6,21 @@ export default function Contact() {
   const [ref, isVisible] = useScrollAnimation(0.15);
 
   return (
-    <section id="contact" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
+    <section
+      id="contact"
+      className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-[var(--content-max)]">
-        <div ref={ref} className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}>
+        <div
+          ref={ref}
+          className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}
+        >
           <header className="mb-14 max-w-3xl">
             <p className="ds-section-meta">06 // Contact</p>
             <h2 className="ds-section-title mt-4">Reach me</h2>
             <p className="mt-6 max-w-[55ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
-              Open to collaborations, internships, and opportunities that match my work.
+              Open to collaborations, internships, and opportunities that match
+              my work.
             </p>
           </header>
 
@@ -33,7 +40,9 @@ export default function Contact() {
               <h3 className="font-mono-label text-[0.65rem] uppercase tracking-[0.2em] text-[var(--secondary)]">
                 Location
               </h3>
-              <p className="mt-4 font-display text-lg font-medium text-[var(--on-surface)]">Connecticut</p>
+              <p className="mt-4 font-display text-lg font-medium text-[var(--on-surface)]">
+                Connecticut
+              </p>
             </div>
           </div>
 
