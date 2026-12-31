@@ -11,12 +11,18 @@ const rateLimitCooldowns = new Map<string, number>();
  */
 async function loadContextFromFiles(): Promise<string> {
   try {
-    const contextDir = path.join(process.cwd(), 'app', 'api', 'chat', 'context');
+    const contextDir = path.join(
+      process.cwd(),
+      'app',
+      'api',
+      'chat',
+      'context',
+    );
     const files = await fs.readdir(contextDir);
 
     // Filter for markdown and text files
-    const contextFiles = files.filter(file =>
-      file.endsWith('.md') || file.endsWith('.txt')
+    const contextFiles = files.filter(
+      (file) => file.endsWith('.md') || file.endsWith('.txt'),
     );
 
     if (contextFiles.length === 0) {
@@ -53,17 +59,14 @@ export async function POST(req: Request) {
     if (!messages || !Array.isArray(messages)) {
       return NextResponse.json(
         { error: 'Missing messages array in request body' },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
     // Identify the client once, used for optional rate-limit cooldown messaging
     const forwardedFor = req.headers.get('x-forwarded-for');
     const realIp = req.headers.get('x-real-ip');
-    const clientId =
-      forwardedFor?.split(',')[0].trim() ||
-      realIp ||
-      'global';
+    const clientId = forwardedFor?.split(',')[0].trim() || realIp || 'global';
 
     // Load context dynamically from files
     const systemPrompt = await loadContextFromFiles();
@@ -98,23 +101,26 @@ export async function POST(req: Request) {
         const MAX_MESSAGES_FOR_GUARD = 8; // keep context small for this model
         if (groqMessages.length > MAX_MESSAGES_FOR_GUARD) {
           // Always keep the system prompt (index 0) and the most recent messages
-          const recent = groqMessages.slice(- (MAX_MESSAGES_FOR_GUARD - 1));
+          const recent = groqMessages.slice(-(MAX_MESSAGES_FOR_GUARD - 1));
           messagesForModel = [groqMessages[0], ...recent];
         }
       }
 
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
-          'Content-Type': 'application/json',
+      const res = await fetch(
+        'https://api.groq.com/openai/v1/chat/completions',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${process.env.GROQ_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            model,
+            messages: messagesForModel,
+            stream: true,
+          }),
         },
-        body: JSON.stringify({
-          model,
-          messages: messagesForModel,
-          stream: true,
-        }),
-      });
+      );
 
       if (res.ok) {
         response = res;
@@ -128,8 +134,7 @@ export async function POST(req: Request) {
 
       // If we're rate limited on this model, try the next one in the chain.
       const isRateLimit =
-        res.status === 429 ||
-        errorBody.toLowerCase().includes('rate limit');
+        res.status === 429 || errorBody.toLowerCase().includes('rate limit');
 
       if (isRateLimit) {
         sawRateLimitError = true;
@@ -138,7 +143,9 @@ export async function POST(req: Request) {
       // For non-rate-limit errors, try the next model if available;
       // only surface the error immediately if this is the last model.
       if (!isRateLimit && isLastModel) {
-        throw new Error(`Groq API error for model ${model}: ${res.status} ${res.statusText} - ${errorBody}`);
+        throw new Error(
+          `Groq API error for model ${model}: ${res.status} ${res.statusText} - ${errorBody}`,
+        );
       }
 
       // Otherwise, move on to the next model in the chain
@@ -178,7 +185,7 @@ export async function POST(req: Request) {
 
       // If we didn't see a rate-limit error, surface the last error as before.
       throw new Error(
-        `All Groq models exhausted. Last error: ${lastStatusText ?? 'unknown'} - ${lastErrorBody ?? 'no body'}`
+        `All Groq models exhausted. Last error: ${lastStatusText ?? 'unknown'} - ${lastErrorBody ?? 'no body'}`,
       );
     }
 
@@ -215,7 +222,12 @@ export async function POST(req: Request) {
               controller.enqueue(textEncoder.encode(content));
             }
           } catch (e) {
-            console.error('Error parsing Groq API response:', e, 'Raw data:', data);
+            console.error(
+              'Error parsing Groq API response:',
+              e,
+              'Raw data:',
+              data,
+            );
           }
         }
       },
@@ -235,7 +247,12 @@ export async function POST(req: Request) {
             controller.enqueue(textEncoder.encode(content));
           }
         } catch (e) {
-          console.error('Error parsing Groq API response in flush:', e, 'Raw data:', data);
+          console.error(
+            'Error parsing Groq API response in flush:',
+            e,
+            'Raw data:',
+            data,
+          );
         }
       },
     });
@@ -255,9 +272,9 @@ export async function POST(req: Request) {
     return NextResponse.json(
       {
         error: 'Something went wrong processing your message.',
-        details: error instanceof Error ? error.message : String(error)
+        details: error instanceof Error ? error.message : String(error),
       },
-      { status: 500 }
+      { status: 500 },
     );
   }
 }

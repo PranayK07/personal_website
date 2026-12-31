@@ -39,10 +39,7 @@ export default function SiteHeader({
           >
             pk
           </a>
-          <span
-            aria-hidden
-            className="h-3 w-px bg-[var(--ghost-border)]"
-          />
+          <span aria-hidden className="h-3 w-px bg-[var(--ghost-border)]" />
           <time
             dateTime={lastUpdated.iso}
             title={`Last updated ${lastUpdated.label}`}
@@ -62,10 +59,11 @@ export default function SiteHeader({
                 href={item.href}
                 data-active={active}
                 aria-current={active ? 'page' : undefined}
-                className={`ds-nav-link pt-1 text-[0.65rem] font-medium uppercase tracking-[0.18em] ${active
+                className={`ds-nav-link pt-1 text-[0.65rem] font-medium uppercase tracking-[0.18em] ${
+                  active
                     ? 'text-[var(--on-surface)]'
                     : 'text-[var(--secondary)] hover:text-[var(--on-surface)]'
-                  }`}
+                }`}
               >
                 {item.label}
               </a>
@@ -86,7 +84,11 @@ export default function SiteHeader({
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X className="h-5 w-5" aria-hidden strokeWidth={1.25} /> : <Menu className="h-5 w-5" aria-hidden strokeWidth={1.25} />}
+          {open ? (
+            <X className="h-5 w-5" aria-hidden strokeWidth={1.25} />
+          ) : (
+            <Menu className="h-5 w-5" aria-hidden strokeWidth={1.25} />
+          )}
           <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
         </button>
       </div>
@@ -101,8 +103,11 @@ export default function SiteHeader({
               <a
                 key={item.id}
                 href={item.href}
-                className={`border-b border-[var(--ghost-border)] px-1 py-3 text-[0.75rem] font-medium uppercase tracking-[0.15em] last:border-b-0 ${activeId === item.id ? 'text-[var(--on-surface)]' : 'text-[var(--secondary)]'
-                  }`}
+                className={`border-b border-[var(--ghost-border)] px-1 py-3 text-[0.75rem] font-medium uppercase tracking-[0.15em] last:border-b-0 ${
+                  activeId === item.id
+                    ? 'text-[var(--on-surface)]'
+                    : 'text-[var(--secondary)]'
+                }`}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

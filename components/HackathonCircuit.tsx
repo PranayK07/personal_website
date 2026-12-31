@@ -156,7 +156,13 @@ function scrollToProject(projectId: string) {
   window.setTimeout(() => el.classList.remove('project-highlight'), 1800);
 }
 
-function StatCell({ label, children }: { label: string; children: React.ReactNode }) {
+function StatCell({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className="border-t border-[var(--ghost-border)] pt-4">
       <p className="font-mono-label text-[0.58rem] uppercase tracking-[0.18em] text-[var(--secondary)]">
@@ -195,15 +201,22 @@ export default function HackathonCircuit() {
   }, []);
 
   return (
-    <section id="hackathons" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
+    <section
+      id="hackathons"
+      className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-[var(--content-max)]">
-        <div ref={ref} className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}>
+        <div
+          ref={ref}
+          className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}
+        >
           <header className="mb-12 max-w-3xl">
             <p className="ds-section-meta">05 // Circuit</p>
             <h2 className="ds-section-title mt-4">Hackathon circuit</h2>
             <p className="mt-6 max-w-[58ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
-              An East Coast run of build sprints across fintech, quantum, security, and social impact.
-              Hover a marker to preview the event; click it to jump to the build.
+              An East Coast run of build sprints across fintech, quantum,
+              security, and social impact. Hover a marker to preview the event;
+              click it to jump to the build.
             </p>
           </header>
 
@@ -221,7 +234,8 @@ export default function HackathonCircuit() {
                   </h3>
                 </div>
                 <p className="mt-2 font-mono-label text-[0.58rem] uppercase tracking-[0.14em] text-[var(--secondary)]">
-                  {detail.placement} · {detail.city}, {detail.state} · {detail.track}
+                  {detail.placement} · {detail.city}, {detail.state} ·{' '}
+                  {detail.track}
                 </p>
               </div>
               <button
@@ -230,7 +244,11 @@ export default function HackathonCircuit() {
                 className="ds-btn-secondary inline-flex shrink-0 items-center gap-2 !py-2 !px-3 !text-[0.6rem]"
               >
                 View project
-                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden />
+                <ArrowRight
+                  className="h-3.5 w-3.5"
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
               </button>
             </div>
             <dl className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -285,9 +303,13 @@ export default function HackathonCircuit() {
                       style={{ left: `${left}%`, top: `${top}%` }}
                       aria-label={`${h.name} — ${h.placement}. View project.`}
                       onMouseEnter={() => setActiveId(h.id)}
-                      onMouseLeave={() => setActiveId((cur) => (cur === h.id ? null : cur))}
+                      onMouseLeave={() =>
+                        setActiveId((cur) => (cur === h.id ? null : cur))
+                      }
                       onFocus={() => setActiveId(h.id)}
-                      onBlur={() => setActiveId((cur) => (cur === h.id ? null : cur))}
+                      onBlur={() =>
+                        setActiveId((cur) => (cur === h.id ? null : cur))
+                      }
                       onClick={() => handleSelect(h)}
                     >
                       <span className={medalClass(h.medal)} aria-hidden />
@@ -311,7 +333,10 @@ export default function HackathonCircuit() {
                       {active.city}, {active.state}
                     </p>
                     <div className="mt-2">
-                      <MedalChip medal={active.medal} placement={active.placement} />
+                      <MedalChip
+                        medal={active.medal}
+                        placement={active.placement}
+                      />
                     </div>
                   </div>
                 )}
@@ -343,40 +368,44 @@ export default function HackathonCircuit() {
             <div className="lg:relative">
               <ul className="flex flex-col gap-3 overscroll-contain lg:absolute lg:inset-0 lg:overflow-y-auto lg:pr-2 [scrollbar-color:var(--ghost-border)_transparent] [scrollbar-width:thin] motion-reduce:scroll-auto motion-safe:scroll-smooth">
                 {HACKATHONS.map((h) => {
-                const isActive = activeId === h.id;
-                return (
-                  <li key={h.id}>
-                    <button
-                      type="button"
-                      className={`hack-card w-full text-left ${isActive ? 'is-active' : ''}`}
-                      onMouseEnter={() => setActiveId(h.id)}
-                      onMouseLeave={() => setActiveId((cur) => (cur === h.id ? null : cur))}
-                      onFocus={() => setActiveId(h.id)}
-                      onBlur={() => setActiveId((cur) => (cur === h.id ? null : cur))}
-                      onClick={() => handleSelect(h)}
-                      aria-label={`${h.name}, ${h.placement}. View associated project.`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="font-display text-[0.95rem] font-medium tracking-[-0.01em] text-[var(--on-surface)]">
-                            {h.name}
-                          </p>
-                          <p className="mt-0.5 font-mono-label text-[0.58rem] uppercase tracking-[0.12em] text-[var(--secondary)]">
-                            {h.city}, {h.state} · {h.track}
-                          </p>
+                  const isActive = activeId === h.id;
+                  return (
+                    <li key={h.id}>
+                      <button
+                        type="button"
+                        className={`hack-card w-full text-left ${isActive ? 'is-active' : ''}`}
+                        onMouseEnter={() => setActiveId(h.id)}
+                        onMouseLeave={() =>
+                          setActiveId((cur) => (cur === h.id ? null : cur))
+                        }
+                        onFocus={() => setActiveId(h.id)}
+                        onBlur={() =>
+                          setActiveId((cur) => (cur === h.id ? null : cur))
+                        }
+                        onClick={() => handleSelect(h)}
+                        aria-label={`${h.name}, ${h.placement}. View associated project.`}
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="font-display text-[0.95rem] font-medium tracking-[-0.01em] text-[var(--on-surface)]">
+                              {h.name}
+                            </p>
+                            <p className="mt-0.5 font-mono-label text-[0.58rem] uppercase tracking-[0.12em] text-[var(--secondary)]">
+                              {h.city}, {h.state} · {h.track}
+                            </p>
+                          </div>
+                          <ArrowRight
+                            className="hack-card-arrow mt-0.5 h-4 w-4 shrink-0 text-[var(--secondary)]"
+                            strokeWidth={1.5}
+                            aria-hidden
+                          />
                         </div>
-                        <ArrowRight
-                          className="hack-card-arrow mt-0.5 h-4 w-4 shrink-0 text-[var(--secondary)]"
-                          strokeWidth={1.5}
-                          aria-hidden
-                        />
-                      </div>
-                      <div className="mt-2.5">
-                        <MedalChip medal={h.medal} placement={h.placement} />
-                      </div>
-                    </button>
-                  </li>
-                );
+                        <div className="mt-2.5">
+                          <MedalChip medal={h.medal} placement={h.placement} />
+                        </div>
+                      </button>
+                    </li>
+                  );
                 })}
               </ul>
             </div>

@@ -38,7 +38,8 @@ export default function AIChat() {
         <p className="ds-section-meta">02 // Assistant</p>
         <h2 className="ds-section-title mt-4">Query my work</h2>
         <p className="mt-6 max-w-[55ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
-          Short on time? Ask a focused question—answers draw from the same context as this site.
+          Short on time? Ask a focused question—answers draw from the same
+          context as this site.
         </p>
       </header>
 

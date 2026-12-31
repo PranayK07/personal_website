@@ -39,14 +39,21 @@ export default function TechStack() {
   const [ref, isVisible] = useScrollAnimation(0.15);
 
   return (
-    <section id="stack" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
+    <section
+      id="stack"
+      className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-[var(--content-max)]">
-        <div ref={ref} className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}>
+        <div
+          ref={ref}
+          className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}
+        >
           <header className="mb-14 max-w-3xl">
             <p className="ds-section-meta">04 // Stack</p>
             <h2 className="ds-section-title mt-4">Toolkit</h2>
             <p className="mt-6 max-w-[55ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
-              Languages, frameworks, and platforms I use regularly—listed as data, not decoration.
+              Languages, frameworks, and platforms I use regularly—listed as
+              data, not decoration.
             </p>
           </header>
 

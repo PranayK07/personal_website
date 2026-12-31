@@ -1,0 +1,10 @@
+.next/
+out/
+build/
+node_modules/
+package-lock.json
+next-env.d.ts
+public/sitemap.xml
+public/sitemap-0.xml
+public/robots.txt
+public/google0c52000923f0022c.html

@@ -36,7 +36,9 @@ function renderMarkdownLinks(text: string): ReactNode {
   while ((match = linkRegex.exec(text)) !== null) {
     if (match.index > lastIndex) {
       parts.push(
-        <span key={`text-${keyIndex++}`}>{text.substring(lastIndex, match.index)}</span>
+        <span key={`text-${keyIndex++}`}>
+          {text.substring(lastIndex, match.index)}
+        </span>,
       );
     }
 
@@ -54,20 +56,20 @@ function renderMarkdownLinks(text: string): ReactNode {
           className="text-[var(--primary)] underline decoration-[var(--ghost-border)] underline-offset-2 transition-[text-decoration-color] duration-150 [transition-timing-function:var(--ease-snap)] hover:decoration-[var(--primary)]"
         >
           {linkText}
-        </a>
+        </a>,
       );
     } else {
       // Render as plain text if URL is invalid
-      parts.push(
-        <span key={`text-${keyIndex++}`}>{match[0]}</span>
-      );
+      parts.push(<span key={`text-${keyIndex++}`}>{match[0]}</span>);
     }
 
     lastIndex = match.index + match[0].length;
   }
 
   if (lastIndex < text.length) {
-    parts.push(<span key={`text-${keyIndex++}`}>{text.substring(lastIndex)}</span>);
+    parts.push(
+      <span key={`text-${keyIndex++}`}>{text.substring(lastIndex)}</span>,
+    );
   }
 
   return parts.length > 0 ? <>{parts}</> : <>{text}</>;
@@ -157,7 +159,7 @@ export default function Chat({
     };
   }, [isOpen, fullPage]);
 
-  const handleSendMessage = async (e: React.FormEvent) => {
+  const handleSendMessage = async () => {
     const userContent = inputValue.trim();
     if (!userContent) return;
 
@@ -177,7 +179,9 @@ export default function Chat({
     setTimeout(() => {
       try {
         setMessages((prev) =>
-          prev.map((msg) => (msg.id === userMessage.id ? { ...msg, isAnimating: false } : msg))
+          prev.map((msg) =>
+            msg.id === userMessage.id ? { ...msg, isAnimating: false } : msg,
+          ),
         );
       } catch {
         /* ignore */
@@ -229,18 +233,24 @@ export default function Chat({
           llmReply += chunk;
 
           setMessages((prev) =>
-            prev.map((msg) => (msg.id === llmMessageId ? { ...msg, text: llmReply } : msg))
+            prev.map((msg) =>
+              msg.id === llmMessageId ? { ...msg, text: llmReply } : msg,
+            ),
           );
         }
       } catch (streamErr) {
-        if (streamErr instanceof DOMException && streamErr.name === 'AbortError') {
+        if (
+          streamErr instanceof DOMException &&
+          streamErr.name === 'AbortError'
+        ) {
           return;
         }
         throw streamErr;
       }
     } catch (err) {
       console.error('LLM Error:', err);
-      const detail = err instanceof Error ? err.message : 'Something went wrong.';
+      const detail =
+        err instanceof Error ? err.message : 'Something went wrong.';
       const errorMsg: Message = {
         id: (Date.now() + 2).toString(),
         text: `Sorry — ${detail}`,
@@ -266,7 +276,10 @@ export default function Chat({
           aria-expanded={isOpen}
         >
           <span className="flex h-12 w-12 items-center justify-center border border-[var(--ghost-border)] bg-[var(--surface-container-low)] text-[var(--on-surface)] backdrop-blur-[20px] transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-1 hover:bg-[var(--surface-container-high)] hover:shadow-lg hover:border-[var(--outline-variant)] md:h-14 md:w-14">
-            <MessageCircle className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.25} />
+            <MessageCircle
+              className="h-5 w-5 md:h-6 md:w-6"
+              strokeWidth={1.25}
+            />
           </span>
         </button>
       )}
@@ -294,7 +307,9 @@ export default function Chat({
               <div className="flex h-8 w-8 items-center justify-center border border-[var(--ghost-border)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
                 PK
               </div>
-              <h3 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
+              <h3 className="text-sm font-medium text-[var(--on-surface)]">
+                Pranay Kakkar
+              </h3>
             </div>
             <button
               onClick={() => setIsOpen(false)}
@@ -341,7 +356,7 @@ export default function Chat({
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              void handleSendMessage(e).catch((submitErr) => {
+              void handleSendMessage().catch((submitErr) => {
                 console.error('Chat send failed:', submitErr);
               });
             }}

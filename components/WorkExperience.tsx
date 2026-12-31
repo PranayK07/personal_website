@@ -20,7 +20,14 @@ const experiences: Experience[] = [
     date: 'Jun 2026 – Aug 2026',
     description:
       'Architected a multi-agent fraudulent-claims workflow with UiPath and Azure OpenAI that supported approximately 450 claims per day and reduced analyst review time by 20–30%. Built a Python and LangChain evaluation suite spanning 739 runs across 348 documents to reach UAT in three weeks, and developed deterministic PDF-forensics checks that improved fraud-signal detection by 40%.',
-    technologies: ['Python', 'LangChain', 'UiPath', 'Azure OpenAI', 'Multi-Agent Systems', 'MCP'],
+    technologies: [
+      'Python',
+      'LangChain',
+      'UiPath',
+      'Azure OpenAI',
+      'Multi-Agent Systems',
+      'MCP',
+    ],
   },
   {
     title: 'AI/ML Researcher',
@@ -29,7 +36,15 @@ const experiences: Experience[] = [
     date: 'Jan 2026 – Aug 2026',
     description:
       'Co-designed DynaMAS, a Python framework for multi-agent LLM routing that used conditional computation and early exits to reduce output-token use by 46.1% and end-to-end latency by 47.8% across code, math, and RAG benchmarks. Developed a Scout–Judge validation cascade, led ablation and reliability studies, and co-authored a NeurIPS 2026 submission on the work.',
-    technologies: ['Python', 'PyTorch', 'LangChain', 'LLM Routing', 'vLLM', 'SGLang', 'ML Evaluation'],
+    technologies: [
+      'Python',
+      'PyTorch',
+      'LangChain',
+      'LLM Routing',
+      'vLLM',
+      'SGLang',
+      'ML Evaluation',
+    ],
   },
   {
     title: 'Founding Developer',
@@ -38,7 +53,15 @@ const experiences: Experience[] = [
     date: 'Oct 2025 – Jun 2026',
     description:
       'Built and deployed an agentic patient-outreach platform that secured $50K in early-stage funding and was adopted by two clinics. Engineered the production backend with Python, FastAPI, RAG, PostgreSQL, REST APIs, FHIR-aware validation, audit logging, Docker, and AWS, while establishing CI/CD, automated testing, monitoring, and release practices for a regulated healthcare environment.',
-    technologies: ['Python', 'FastAPI', 'PostgreSQL', 'RAG', 'FHIR', 'Docker', 'AWS'],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'RAG',
+      'FHIR',
+      'Docker',
+      'AWS',
+    ],
   },
   {
     title: 'Analyst',
@@ -47,7 +70,13 @@ const experiences: Experience[] = [
     date: 'Jan 2026 – May 2026',
     description:
       'Sourced and screened more than 40 early-stage fintech, AI, and SaaS startups and produced diligence for over 10 companies. Built three-statement models, unit-economics analyses, market sizing, DCF valuations, and KPI benchmarks to support investment memos and partner reviews.',
-    technologies: ['Financial Modeling', 'Market Research', 'DCF', 'Unit Economics', 'Data Analysis'],
+    technologies: [
+      'Financial Modeling',
+      'Market Research',
+      'DCF',
+      'Unit Economics',
+      'Data Analysis',
+    ],
   },
   {
     title: 'Programming Lead',
@@ -56,7 +85,15 @@ const experiences: Experience[] = [
     date: '2023 – 2025',
     description:
       'Led development of a modular robotics software library with reusable interfaces and control algorithms. Worked with the broader team to turn robot requirements into maintainable Java systems and wrote documentation so future teams could extend the platform.',
-    technologies: ['Java', 'WPILib', 'Gradle', 'Git', 'Robotics', 'Motion Control', 'Team Leadership'],
+    technologies: [
+      'Java',
+      'WPILib',
+      'Gradle',
+      'Git',
+      'Robotics',
+      'Motion Control',
+      'Team Leadership',
+    ],
   },
   {
     title: 'AI/ML Researcher',
@@ -65,7 +102,14 @@ const experiences: Experience[] = [
     date: 'May 2024 – Aug 2024',
     description:
       'Co-developed face-recognition privacy models for biometric cryptography with ResNet, DenseNet, and support vector machines, achieving 92% accuracy. Built CUDA-accelerated feature extraction in Python and PyTorch that reduced runtime by 40% across more than 400K structured and unstructured samples, then documented model tradeoffs for research collaborators.',
-    technologies: ['Python', 'PyTorch', 'scikit-learn', 'CUDA', 'OpenCV', 'Computer Vision'],
+    technologies: [
+      'Python',
+      'PyTorch',
+      'scikit-learn',
+      'CUDA',
+      'OpenCV',
+      'Computer Vision',
+    ],
   },
   {
     title: 'Physics Lab Assistant',
@@ -74,7 +118,14 @@ const experiences: Experience[] = [
     date: 'May 2023 – Sep 2023',
     description:
       'Automated Python-based data collection and visualization for high-precision laser-calibration experiments. Applied statistical regression and numerical programming to calibrate instruments, translated results into reproducible analyses, and prepared technical reports and demonstrations for more than 50 researchers.',
-    technologies: ['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'Statistical Analysis'],
+    technologies: [
+      'Python',
+      'Pandas',
+      'NumPy',
+      'SciPy',
+      'Matplotlib',
+      'Statistical Analysis',
+    ],
   },
 ];
 
@@ -89,7 +140,10 @@ function ExperienceBlock({ experience }: { experience: Experience }) {
           <p className="mt-2 font-body text-sm font-medium text-[var(--on-surface)]">
             {experience.company}
             {experience.location && (
-              <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+              <span className="font-normal text-[var(--secondary)]">
+                {' '}
+                · {experience.location}
+              </span>
             )}
           </p>
         </div>
@@ -120,7 +174,10 @@ function ExperienceBlock({ experience }: { experience: Experience }) {
 
 function ExperienceRailCard({ experience }: { experience: Experience }) {
   return (
-    <article data-rail-card className="ds-card ds-rail-card group flex flex-col p-6 sm:p-7">
+    <article
+      data-rail-card
+      className="ds-card ds-rail-card group flex flex-col p-6 sm:p-7"
+    >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-[var(--on-surface)] transition-transform duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:translate-x-1">
@@ -137,7 +194,10 @@ function ExperienceRailCard({ experience }: { experience: Experience }) {
       <p className="mt-2 font-body text-[0.8125rem] font-medium leading-[1.45] text-[var(--on-surface)]">
         {experience.company}
         {experience.location && (
-          <span className="font-normal text-[var(--secondary)]"> · {experience.location}</span>
+          <span className="font-normal text-[var(--secondary)]">
+            {' '}
+            · {experience.location}
+          </span>
         )}
       </p>
       <p className="mt-5 font-body text-[0.875rem] leading-[1.6] text-[color-mix(in_srgb,var(--on-surface)_82%,var(--secondary))]">
@@ -194,19 +254,29 @@ export default function WorkExperience() {
   }, []);
 
   return (
-    <section id="work" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
+    <section
+      id="work"
+      className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8"
+    >
       <div className="mx-auto max-w-[var(--content-max)]">
-        <div ref={ref} className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}>
+        <div
+          ref={ref}
+          className={`scroll-fade-in ${isVisible ? 'visible' : ''}`}
+        >
           <header className="mb-16 max-w-3xl">
             <p className="ds-section-meta">03 // Experience</p>
             <h2 className="ds-section-title mt-4">Work & research</h2>
             <p className="mt-6 max-w-[55ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
-              Roles where I&apos;ve shipped analysis, research, and software in team settings.
+              Roles where I&apos;ve shipped analysis, research, and software in
+              team settings.
             </p>
           </header>
           <div className="flex flex-col gap-11">
             {featured.map((experience) => (
-              <ExperienceBlock key={`${experience.company}-${experience.date}`} experience={experience} />
+              <ExperienceBlock
+                key={`${experience.company}-${experience.date}`}
+                experience={experience}
+              />
             ))}
           </div>
           {railExperiences.length > 0 && (
@@ -216,7 +286,9 @@ export default function WorkExperience() {
                   <p className="ds-section-meta">More experience</p>
                   <p className="mt-3 max-w-[55ch] font-body text-[0.9375rem] leading-[1.6] text-[var(--secondary)]">
                     Earlier roles and research positions.
-                    <span className="ml-1 text-[var(--on-surface)]">Scroll or use the arrows&nbsp;→</span>
+                    <span className="ml-1 text-[var(--on-surface)]">
+                      Scroll or use the arrows&nbsp;→
+                    </span>
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -227,7 +299,11 @@ export default function WorkExperience() {
                     disabled={!canPrev}
                     aria-label="Previous experiences"
                   >
-                    <ChevronLeft className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                    <ChevronLeft
+                      className="h-4 w-4"
+                      strokeWidth={1.5}
+                      aria-hidden
+                    />
                   </button>
                   <button
                     type="button"
@@ -236,7 +312,11 @@ export default function WorkExperience() {
                     disabled={!canNext}
                     aria-label="Next experiences"
                   >
-                    <ChevronRight className="h-4 w-4" strokeWidth={1.5} aria-hidden />
+                    <ChevronRight
+                      className="h-4 w-4"
+                      strokeWidth={1.5}
+                      aria-hidden
+                    />
                   </button>
                 </div>
               </div>

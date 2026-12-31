@@ -6,7 +6,15 @@ import SiteHeader from '@/components/SiteHeader';
 import { useSiteReveal } from '@/components/SiteRevealContext';
 import type { LastUpdated } from '@/lib/getLastUpdated';
 
-const SECTION_IDS = ['home', 'chat', 'work', 'hackathons', 'projects', 'stack', 'contact'] as const;
+const SECTION_IDS = [
+  'home',
+  'chat',
+  'work',
+  'hackathons',
+  'projects',
+  'stack',
+  'contact',
+] as const;
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export default function PortfolioShell({
@@ -16,7 +24,7 @@ export default function PortfolioShell({
   children: ReactNode;
   lastUpdated: LastUpdated;
 }) {
-  const { heroProgress, pastHero } = useSiteReveal();
+  const { heroProgress } = useSiteReveal();
   const [activeId, setActiveId] = useState<string>('home');
   // Nav bar shows once heroProgress > 0.7 (content has fully animated in)
   const showNav = heroProgress > 0.7;

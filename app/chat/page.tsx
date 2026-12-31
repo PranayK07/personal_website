@@ -28,7 +28,12 @@ function ChatPageContent() {
         Back
       </button>
 
-      <Chat isOpen={true} setIsOpen={handleClose} initialMessage={initialMessage} fullPage={true} />
+      <Chat
+        isOpen={true}
+        setIsOpen={handleClose}
+        initialMessage={initialMessage}
+        fullPage={true}
+      />
     </>
   );
 }
@@ -38,7 +43,9 @@ export default function ChatPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center bg-[var(--surface)]">
-          <p className="font-mono-label text-sm text-[var(--secondary)]">Loading…</p>
+          <p className="font-mono-label text-sm text-[var(--secondary)]">
+            Loading…
+          </p>
         </div>
       }
     >

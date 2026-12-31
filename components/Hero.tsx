@@ -99,7 +99,10 @@ export default function Hero() {
             {/* Name — the focal point */}
             <h1
               className="font-display leading-[1.05] tracking-[-0.025em] text-[var(--on-surface)]"
-              style={{ fontSize: 'clamp(2.25rem, 8vw, 3.25rem)', fontWeight: 400 }}
+              style={{
+                fontSize: 'clamp(2.25rem, 8vw, 3.25rem)',
+                fontWeight: 400,
+              }}
             >
               Pranay Kakkar
             </h1>
@@ -132,7 +135,11 @@ export default function Hero() {
                     : {})}
                   className="ds-contact-link"
                 >
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
+                  <Icon
+                    className="h-4 w-4 shrink-0"
+                    strokeWidth={1.5}
+                    aria-hidden
+                  />
                   <span>{label}</span>
                 </a>
               ))}

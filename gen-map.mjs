@@ -1,7 +1,8 @@
 import { writeFileSync } from 'fs';
 
 // Source: PublicaMundi MappingAPI US states GeoJSON (public sample data).
-const SOURCE = 'https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json';
+const SOURCE =
+  'https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json';
 const res = await fetch(SOURCE);
 const geo = await res.json();
 
