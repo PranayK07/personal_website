@@ -13,9 +13,7 @@ import { useSiteReveal } from '@/components/SiteRevealContext';
 const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export default function HomePageContent() {
-  const { heroProgress } = useSiteReveal();
-  // Show the rest of the page once the hero is well into its animation
-  const showContent = heroProgress > 0.65;
+  const { showContent } = useSiteReveal();
 
   return (
     <>

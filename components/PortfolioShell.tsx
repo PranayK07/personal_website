@@ -16,10 +16,8 @@ export default function PortfolioShell({
   children: ReactNode;
   lastUpdated: LastUpdated;
 }) {
-  const { heroProgress, pastHero } = useSiteReveal();
+  const { showHeader } = useSiteReveal();
   const [activeId, setActiveId] = useState<string>('home');
-  // Nav bar shows once heroProgress > 0.7 (content has fully animated in)
-  const showNav = heroProgress > 0.7;
 
   const updateScroll = useCallback(() => {
     const mid = window.innerHeight * 0.35;
@@ -49,7 +47,7 @@ export default function PortfolioShell({
     <>
       {/* ── Sticky nav — slides in once hero is animated open ─────────── */}
       <AnimatePresence>
-        {showNav && (
+        {showHeader && (
           <motion.div
             key="nav-shell"
             initial={{ y: '-100%', opacity: 0 }}

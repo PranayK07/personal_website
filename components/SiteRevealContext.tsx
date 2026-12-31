@@ -5,28 +5,28 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
 } from 'react';
+import {
+  areRevealThresholdsEqual,
+  computeRevealThresholds,
+  INITIAL_REVEAL_THRESHOLDS,
+  type RevealThresholds,
+} from '@/lib/siteReveal';
 
-type SiteRevealContextValue = {
-  /** 0 = hero fullscreen, 1 = fully scrolled past hero */
-  heroProgress: number;
-  /** true once the user has scrolled past the hero section */
-  pastHero: boolean;
+type SiteRevealContextValue = RevealThresholds & {
   reveal: () => void;
 };
 
 const SiteRevealContext = createContext<SiteRevealContextValue | null>(null);
 
-function clamp01(v: number) {
-  return Math.min(1, Math.max(0, v));
-}
-
 export function SiteRevealProvider({ children }: { children: ReactNode }) {
-  const [heroProgress, setHeroProgress] = useState(0);
-  const [pastHero, setPastHero] = useState(false);
+  const [thresholds, setThresholds] = useState<RevealThresholds>(INITIAL_REVEAL_THRESHOLDS);
+  const thresholdsRef = useRef<RevealThresholds>(INITIAL_REVEAL_THRESHOLDS);
+  const siteRevealedRef = useRef<boolean | null>(null);
   const frameRef = useRef(0);
 
   const reveal = useCallback(() => {
@@ -35,27 +35,24 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const HERO_TRANSITION_HEIGHT = typeof window !== 'undefined' ? window.innerHeight * 0.65 : 600;
-
     const update = () => {
       frameRef.current = 0;
       const scrollY = window.scrollY;
-      const heroEl = document.getElementById('home');
+      const nextThresholds = computeRevealThresholds(scrollY, window.innerHeight);
 
-      // Progress through the hero section (0 = at top, 1 = name should be in full layout position)
-      const progress = clamp01(scrollY / HERO_TRANSITION_HEIGHT);
-      setHeroProgress(progress);
+      if (!areRevealThresholdsEqual(thresholdsRef.current, nextThresholds)) {
+        thresholdsRef.current = nextThresholds;
+        setThresholds(nextThresholds);
+      }
 
-      // Past hero = hero bottom has left the viewport
-      const past = heroEl ? heroEl.getBoundingClientRect().bottom <= 0 : false;
-      setPastHero(past);
-
-      // Sync CSS var for non-React consumers
-      document.documentElement.style.setProperty('--hero-progress', progress.toFixed(4));
-      if (scrollY > 4) {
-        document.documentElement.dataset.siteRevealed = 'true';
-      } else {
-        document.documentElement.removeAttribute('data-site-revealed');
+      const siteRevealed = scrollY > 4;
+      if (siteRevealedRef.current !== siteRevealed) {
+        siteRevealedRef.current = siteRevealed;
+        if (siteRevealed) {
+          document.documentElement.dataset.siteRevealed = 'true';
+        } else {
+          document.documentElement.removeAttribute('data-site-revealed');
+        }
       }
     };
 
@@ -75,8 +72,18 @@ export function SiteRevealProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const value = useMemo<SiteRevealContextValue>(
+    () => ({
+      showFooter: thresholds.showFooter,
+      showContent: thresholds.showContent,
+      showHeader: thresholds.showHeader,
+      reveal,
+    }),
+    [thresholds.showFooter, thresholds.showContent, thresholds.showHeader, reveal],
+  );
+
   return (
-    <SiteRevealContext.Provider value={{ heroProgress, pastHero, reveal }}>
+    <SiteRevealContext.Provider value={value}>
       {children}
     </SiteRevealContext.Provider>
   );

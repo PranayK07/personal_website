@@ -10,8 +10,7 @@ const STATS = [
 ] as const;
 
 export default function Footer() {
-  const { heroProgress } = useSiteReveal();
-  const revealed = heroProgress > 0.6;
+  const { showFooter } = useSiteReveal();
   const [time, setTime] = useState<string>('');
 
   useEffect(() => {
@@ -33,7 +32,7 @@ export default function Footer() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!revealed) return null;
+  if (!showFooter) return null;
 
   return (
     <footer className="border-t border-[var(--ghost-border)]">
