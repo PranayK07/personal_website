@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { MAP_VIEWBOX, US_STATE_PATHS, CITY_XY } from '@/components/usaMapData';
@@ -92,7 +92,7 @@ const HACKATHONS: Hackathon[] = [
     city: 'New Haven',
     state: 'CT',
     projectId: 'project-schrodingers-husky',
-    x: NH.x - 13,
+    x: NH.x - 34,
     y: NH.y - 10,
   },
   {
@@ -109,8 +109,8 @@ const HACKATHONS: Hackathon[] = [
     city: 'New Haven',
     state: 'CT',
     projectId: 'project-veritas',
-    x: NH.x + 13,
-    y: NH.y + 10,
+    x: NH.x + 16,
+    y: NH.y + 28,
   },
 ];
 
@@ -138,6 +138,14 @@ const quantumPodiums = HACKATHONS.filter(
   (h) => /quantum/i.test(h.track) && h.medal !== null,
 ).length;
 
+const MEDAL_COUNTS: { medal: Exclude<Medal, null>; abbr: string; count: number }[] = [
+  { medal: 'gold', abbr: 'G', count: golds },
+  { medal: 'silver', abbr: 'S', count: silvers },
+  { medal: 'bronze', abbr: 'B', count: bronzes },
+];
+
+const TOOLTIP_CLOSE_DELAY_MS = 150;
+
 function medalClass(medal: Medal): string {
   if (medal === 'gold') return 'medal-dot medal-dot--gold';
   if (medal === 'silver') return 'medal-dot medal-dot--silver';
@@ -145,10 +153,24 @@ function medalClass(medal: Medal): string {
   return 'medal-dot medal-dot--none';
 }
 
+function medalFill(medal: Medal): string {
+  if (medal === 'gold') return 'var(--medal-gold)';
+  if (medal === 'silver') return 'var(--medal-silver)';
+  if (medal === 'bronze') return 'var(--medal-bronze)';
+  return 'none';
+}
+
 function scrollToProject(projectId: string) {
   const el = document.getElementById(projectId);
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({
+    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    block: 'start',
+  });
+  el.focus({ preventScroll: true });
   el.classList.remove('project-highlight');
   // Force reflow so the animation can replay on repeat clicks.
   void el.offsetWidth;
@@ -182,17 +204,75 @@ function MedalChip({ medal, placement }: { medal: Medal; placement: string }) {
 
 export default function HackathonCircuit() {
   const [ref, isVisible] = useScrollAnimation(0.12);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string>(HACKATHONS[0].id);
+  const [tooltipId, setTooltipId] = useState<string | null>(null);
+  const [announcement, setAnnouncement] = useState<string>('');
+  const closeTimerRef = useRef<number | null>(null);
 
-  const active = HACKATHONS.find((h) => h.id === activeId) ?? null;
-  // The detail panel is never empty: fall back to the first event when nothing
-  // is hovered/focused. The tooltip still uses `active` so it only shows on hover.
-  const detail = active ?? HACKATHONS[0];
+  const detail = HACKATHONS.find((h) => h.id === selectedId) ?? HACKATHONS[0];
+  const tooltipEvent = HACKATHONS.find((h) => h.id === tooltipId) ?? null;
   const [vbX, vbY, vbW, vbH] = MAP_VIEWBOX.split(' ').map(Number);
 
-  const handleSelect = useCallback((h: Hackathon) => {
-    scrollToProject(h.projectId);
+  const clearTooltipTimer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
   }, []);
+
+  const scheduleTooltipClose = useCallback(() => {
+    clearTooltipTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setTooltipId(null);
+      closeTimerRef.current = null;
+    }, TOOLTIP_CLOSE_DELAY_MS);
+  }, [clearTooltipTimer]);
+
+  const selectEvent = useCallback((h: Hackathon) => {
+    setSelectedId((prev) => {
+      if (prev !== h.id) {
+        setAnnouncement(`Showing ${h.name}, ${h.placement}, ${h.city}, ${h.state}.`);
+      }
+      return h.id;
+    });
+  }, []);
+
+  const showTooltip = useCallback(
+    (h: Hackathon) => {
+      clearTooltipTimer();
+      selectEvent(h);
+      setTooltipId(h.id);
+    },
+    [clearTooltipTimer, selectEvent],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (tooltipId === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        clearTooltipTimer();
+        setTooltipId(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [tooltipId, clearTooltipTimer]);
+
+  const handleSelect = useCallback(
+    (h: Hackathon) => {
+      selectEvent(h);
+      scrollToProject(h.projectId);
+    },
+    [selectEvent],
+  );
 
   return (
     <section id="hackathons" className="px-4 py-[var(--spacing-section)] sm:px-6 lg:px-8">
@@ -207,7 +287,12 @@ export default function HackathonCircuit() {
             </p>
           </header>
 
-          {/* ── Active event detail — driven by hover/focus, defaults to first ── */}
+          {/* Polite status region for detail panel selection updates */}
+          <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+            {announcement}
+          </div>
+
+          {/* ── Active event detail — persists across focus changes, defaults to first ── */}
           <article
             key={detail.id}
             className="hack-detail mb-8 border border-[var(--ghost-border)] bg-[var(--surface-container-low)] p-6 sm:p-8"
@@ -270,24 +355,41 @@ export default function HackathonCircuit() {
                     ))}
                   </g>
                   <polyline points={ROUTE_POINTS} className="map-route" />
+                  {/* Static visual pins shown only on narrow viewports where interactive map buttons are hidden */}
+                  <g className="map-marker-static" aria-hidden="true">
+                    {HACKATHONS.map((h) => (
+                      <circle
+                        key={h.id}
+                        cx={h.x}
+                        cy={h.y}
+                        r={10}
+                        fill={medalFill(h.medal)}
+                        stroke={h.medal === null ? 'var(--secondary)' : 'var(--surface)'}
+                        strokeWidth={h.medal === null ? 3 : 2.5}
+                      />
+                    ))}
+                  </g>
                 </svg>
 
                 {/* Interactive markers overlaid as buttons for native focus/a11y */}
                 {HACKATHONS.map((h) => {
                   const left = ((h.x - vbX) / vbW) * 100;
                   const top = ((h.y - vbY) / vbH) * 100;
-                  const isActive = activeId === h.id;
+                  const isSelected = selectedId === h.id;
+                  const isTooltipOpen = tooltipId === h.id;
                   return (
                     <button
                       key={h.id}
                       type="button"
-                      className={`map-marker ${isActive ? 'is-active' : ''}`}
+                      className={`map-marker ${isSelected ? 'is-active' : ''}`}
                       style={{ left: `${left}%`, top: `${top}%` }}
                       aria-label={`${h.name} — ${h.placement}. View project.`}
-                      onMouseEnter={() => setActiveId(h.id)}
-                      onMouseLeave={() => setActiveId((cur) => (cur === h.id ? null : cur))}
-                      onFocus={() => setActiveId(h.id)}
-                      onBlur={() => setActiveId((cur) => (cur === h.id ? null : cur))}
+                      aria-current={isSelected ? 'true' : undefined}
+                      aria-describedby={isTooltipOpen ? `map-tooltip-${h.id}` : undefined}
+                      onMouseEnter={() => showTooltip(h)}
+                      onMouseLeave={scheduleTooltipClose}
+                      onFocus={() => showTooltip(h)}
+                      onBlur={() => setTooltipId((cur) => (cur === h.id ? null : cur))}
                       onClick={() => handleSelect(h)}
                     >
                       <span className={medalClass(h.medal)} aria-hidden />
@@ -296,22 +398,26 @@ export default function HackathonCircuit() {
                 })}
 
                 {/* Tooltip */}
-                {active && (
+                {tooltipEvent && (
                   <div
+                    id={`map-tooltip-${tooltipEvent.id}`}
+                    role="tooltip"
                     className="map-tooltip"
                     style={{
-                      left: `${((active.x - vbX) / vbW) * 100}%`,
-                      top: `${((active.y - vbY) / vbH) * 100}%`,
+                      left: `${((tooltipEvent.x - vbX) / vbW) * 100}%`,
+                      top: `${((tooltipEvent.y - vbY) / vbH) * 100}%`,
                     }}
+                    onMouseEnter={clearTooltipTimer}
+                    onMouseLeave={scheduleTooltipClose}
                   >
                     <p className="font-display text-sm font-medium tracking-[-0.01em] text-[var(--on-surface)]">
-                      {active.name}
+                      {tooltipEvent.name}
                     </p>
                     <p className="mt-1 font-body text-xs text-[var(--secondary)]">
-                      {active.city}, {active.state}
+                      {tooltipEvent.city}, {tooltipEvent.state}
                     </p>
                     <div className="mt-2">
-                      <MedalChip medal={active.medal} placement={active.placement} />
+                      <MedalChip medal={tooltipEvent.medal} placement={tooltipEvent.placement} />
                     </div>
                   </div>
                 )}
@@ -343,18 +449,17 @@ export default function HackathonCircuit() {
             <div className="lg:relative">
               <ul className="flex flex-col gap-3 overscroll-contain lg:absolute lg:inset-0 lg:overflow-y-auto lg:pr-2 [scrollbar-color:var(--ghost-border)_transparent] [scrollbar-width:thin] motion-reduce:scroll-auto motion-safe:scroll-smooth">
                 {HACKATHONS.map((h) => {
-                const isActive = activeId === h.id;
+                const isSelected = selectedId === h.id;
                 return (
                   <li key={h.id}>
                     <button
                       type="button"
-                      className={`hack-card w-full text-left ${isActive ? 'is-active' : ''}`}
-                      onMouseEnter={() => setActiveId(h.id)}
-                      onMouseLeave={() => setActiveId((cur) => (cur === h.id ? null : cur))}
-                      onFocus={() => setActiveId(h.id)}
-                      onBlur={() => setActiveId((cur) => (cur === h.id ? null : cur))}
+                      className={`hack-card w-full text-left ${isSelected ? 'is-active' : ''}`}
+                      aria-current={isSelected ? 'true' : undefined}
+                      onMouseEnter={() => showTooltip(h)}
+                      onMouseLeave={scheduleTooltipClose}
+                      onFocus={() => selectEvent(h)}
                       onClick={() => handleSelect(h)}
-                      aria-label={`${h.name}, ${h.placement}. View associated project.`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
@@ -374,6 +479,7 @@ export default function HackathonCircuit() {
                       <div className="mt-2.5">
                         <MedalChip medal={h.medal} placement={h.placement} />
                       </div>
+                      <span className="sr-only"> — View associated project</span>
                     </button>
                   </li>
                 );
@@ -388,18 +494,19 @@ export default function HackathonCircuit() {
             <StatCell label="Podium rate">{podiumRate}%</StatCell>
             <StatCell label="Medals G / S / B">
               <span className="inline-flex items-center gap-3 text-xl sm:text-2xl">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="medal-dot medal-dot--gold" aria-hidden />
-                  {golds}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="medal-dot medal-dot--silver" aria-hidden />
-                  {silvers}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="medal-dot medal-dot--bronze" aria-hidden />
-                  {bronzes}
-                </span>
+                {MEDAL_COUNTS.map(({ medal, abbr, count }) => (
+                  <span key={medal} className="inline-flex items-center gap-1.5">
+                    <span className={medalClass(medal)} aria-hidden />
+                    <span
+                      aria-hidden="true"
+                      className="font-mono-label text-[0.65rem] uppercase tracking-[0.1em] text-[var(--secondary)]"
+                    >
+                      {abbr}
+                    </span>
+                    <span className="sr-only">{MEDAL_LABEL[medal]}: </span>
+                    <span>{count}</span>
+                  </span>
+                ))}
               </span>
             </StatCell>
             <StatCell label="Domains spanned">5</StatCell>

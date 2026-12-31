@@ -127,6 +127,7 @@ function ProjectBlock({ project }: { project: Project }) {
   return (
     <article
       id={project.id}
+      tabIndex={-1}
       data-rail-card
       className="project-block ds-card ds-rail-card group flex scroll-mt-24 flex-col p-6 sm:p-7"
     >
