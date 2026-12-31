@@ -85,8 +85,8 @@ async function parseErrorResponse(res: Response): Promise<string> {
   const ct = res.headers.get('content-type') ?? '';
   try {
     if (ct.includes('application/json')) {
-      const j = (await res.json()) as { error?: string; details?: string };
-      return j.details || j.error || `Request failed (${res.status})`;
+      const j = (await res.json()) as { error?: string };
+      return j.error || `Request failed (${res.status})`;
     }
     const text = await res.text();
     return text.trim() || `Request failed (${res.status})`;
