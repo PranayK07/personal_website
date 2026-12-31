@@ -289,12 +289,20 @@ export default function Chat({
             fullPage ? '' : ''
           }`}
         >
-          <div className="flex items-center justify-between border-b border-[var(--ghost-border)] px-5 py-4">
+          <div
+            className={`flex items-center justify-between border-b border-[var(--ghost-border)] py-4 ${
+              fullPage ? 'pl-28 pr-5 sm:pl-36' : 'px-5'
+            }`}
+          >
             <div className="flex items-center gap-3">
               <div className="flex h-8 w-8 items-center justify-center border border-[var(--ghost-border)] font-mono-label text-[0.6rem] font-semibold text-[var(--on-surface)]">
                 PK
               </div>
-              <h3 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
+              {fullPage ? (
+                <h2 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h2>
+              ) : (
+                <h3 className="text-sm font-medium text-[var(--on-surface)]">Pranay Kakkar</h3>
+              )}
             </div>
             <button
               onClick={() => setIsOpen(false)}
